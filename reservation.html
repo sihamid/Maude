@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Réservation — Florescence Yoga</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<!-- ═════════════ Reusable floral SVGs (defs) ═════════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 5-petal daisy -->
+    <symbol id="flower-daisy" viewBox="-50 -50 100 100">
+      <g>
+        <ellipse cx="0" cy="-28" rx="14" ry="22" />
+        <ellipse cx="27" cy="-9"  rx="14" ry="22" transform="rotate(72 27 -9)" />
+        <ellipse cx="17" cy="23"  rx="14" ry="22" transform="rotate(144 17 23)" />
+        <ellipse cx="-17" cy="23" rx="14" ry="22" transform="rotate(216 -17 23)" />
+        <ellipse cx="-27" cy="-9" rx="14" ry="22" transform="rotate(288 -27 -9)" />
+      </g>
+      <circle cx="0" cy="0" r="10" fill="#F5C840"/>
+    </symbol>
+    <!-- 6-petal bloom -->
+    <symbol id="flower-bloom" viewBox="-50 -50 100 100">
+      <g>
+        <ellipse cx="0" cy="-26" rx="16" ry="22"/>
+        <ellipse cx="22" cy="-13" rx="16" ry="22" transform="rotate(60 22 -13)"/>
+        <ellipse cx="22" cy="13"  rx="16" ry="22" transform="rotate(120 22 13)"/>
+        <ellipse cx="0" cy="26"   rx="16" ry="22" transform="rotate(180 0 26)"/>
+        <ellipse cx="-22" cy="13" rx="16" ry="22" transform="rotate(240 -22 13)"/>
+        <ellipse cx="-22" cy="-13" rx="16" ry="22" transform="rotate(300 -22 -13)"/>
+      </g>
+      <circle cx="0" cy="0" r="9" fill="#1F5C42"/>
+    </symbol>
+    <!-- Tulip -->
+    <symbol id="flower-tulip" viewBox="-50 -50 100 100">
+      <path d="M-22 -10 Q-22 -38 0 -42 Q22 -38 22 -10 Q22 18 0 22 Q-22 18 -22 -10Z"/>
+      <path d="M-12 -8 Q-12 -28 0 -32 Q12 -28 12 -8 Q12 14 0 18 Q-12 14 -12 -8Z" opacity="0.4" fill="#fff"/>
+      <path d="M0 22 Q0 36 6 44" stroke="#1F5C42" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M2 32 Q14 30 18 22" stroke="#1F5C42" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <!-- Leaf sprig -->
+    <symbol id="leaf-sprig" viewBox="-50 -50 100 100">
+      <path d="M0 40 Q0 -10 0 -40" stroke="#1F5C42" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-12" cy="-22" rx="11" ry="6" transform="rotate(-30 -12 -22)" fill="#2A7A58"/>
+      <ellipse cx="14"  cy="-8"  rx="11" ry="6" transform="rotate(30 14 -8)" fill="#2A7A58"/>
+      <ellipse cx="-14" cy="6"   rx="11" ry="6" transform="rotate(-30 -14 6)" fill="#2A7A58"/>
+      <ellipse cx="12"  cy="22"  rx="11" ry="6" transform="rotate(30 12 22)" fill="#2A7A58"/>
+    </symbol>
+    <!-- Dot scatter -->
+    <symbol id="dot-cluster" viewBox="-50 -50 100 100">
+      <circle cx="-20" cy="-20" r="4"/>
+      <circle cx="10" cy="-30" r="3"/>
+      <circle cx="25" cy="-5" r="5"/>
+      <circle cx="-30" cy="10" r="3"/>
+      <circle cx="0" cy="20" r="4"/>
+      <circle cx="20" cy="28" r="3"/>
+    </symbol>
+    <!-- Logo monogram -->
+    <symbol id="brand-mark" viewBox="-50 -50 100 100">
+      <g fill="#2A7A58">
+        <ellipse cx="0" cy="-22" rx="11" ry="18"/>
+        <ellipse cx="19" cy="-7" rx="11" ry="18" transform="rotate(72 19 -7)"/>
+        <ellipse cx="12" cy="18" rx="11" ry="18" transform="rotate(144 12 18)"/>
+        <ellipse cx="-12" cy="18" rx="11" ry="18" transform="rotate(216 -12 18)"/>
+        <ellipse cx="-19" cy="-7" rx="11" ry="18" transform="rotate(288 -19 -7)"/>
+      </g>
+      <circle cx="0" cy="0" r="7" fill="#F5C840"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<header class="site" data-screen-label="Header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="-50 -50 100 100"><use href="#brand-mark"/></svg>
+      <span class="brand-name">Florescence Yoga</span>
+    </a>
+    <ul>
+        <li><a class="link" href="index.html">Accueil</a></li>
+        <li><a class="link" href="cours.html">Cours</a></li>
+        <li><a class="link" href="tarifs.html">Tarifs</a></li>
+        <li><a class="link active" href="reservation.html">Réservation</a></li>
+        <li><a class="link" href="contact.html">Contact</a></li>
+    </ul>
+    <a class="cta" href="reservation.html">Cours d'essai gratuit <span class="arr">→</span></a>
+  </div>
+</header>
+<section class="reservation" id="reservation" data-screen-label="Réservation">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Réserver en ligne</div>
+      <h2>Choisissez votre créneau</h2>
+      <p>Les pastilles oranges indiquent les jours avec créneaux disponibles.</p>
+    </div>
+    <div class="resa-shell">
+      <svg class="floral-resa" viewBox="-50 -50 100 100" fill="#F5C840"><use href="#flower-daisy"/></svg>
+      <div class="resa-grid">
+        <div class="resa-left">
+          <div class="resa-eyebrow">1 — Type de cours</div>
+          <h3 class="resa-title">Que souhaitez-vous réserver ?</h3>
+          <div class="service-tabs" role="tablist">
+            <div class="service-tab active" data-service="essai" role="tab">Essai gratuit</div>
+            <div class="service-tab" data-service="collectif" role="tab">Collectif · 15€</div>
+            <div class="service-tab" data-service="particulier" role="tab">Particulier · 55€</div>
+          </div>
+          <div class="cal-head">
+            <div class="cal-month" id="cal-month">Mai 2026</div>
+            <div class="cal-nav">
+              <button class="cal-arrow" id="cal-prev" aria-label="Mois précédent">‹</button>
+              <button class="cal-arrow" id="cal-next" aria-label="Mois suivant">›</button>
+            </div>
+          </div>
+          <div class="cal-dow"><div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div></div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-legend">
+            <span><span class="lg-dot" style="background:var(--coral);"></span> Disponible</span>
+            <span><span class="lg-dot" style="background:rgba(31,58,46,0.25);"></span> Complet</span>
+            <span><span class="lg-dot" style="background:var(--green); box-shadow:inset 0 0 0 1.5px var(--green);"></span> Sélectionné</span>
+          </div>
+        </div>
+        <div class="resa-right">
+          <div class="resa-eyebrow">2 — Horaire</div>
+          <h3 class="resa-title">Créneaux du jour</h3>
+          <div class="resa-day-pick">
+            <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+            <div><div class="when" id="resa-day-label">Sélectionnez une date</div><div class="meta" id="resa-day-meta">Pastilles oranges = créneaux libres</div></div>
+          </div>
+          <div class="slots-h">Créneaux disponibles</div>
+          <div id="slots-host"><div class="slots-empty">Choisissez d'abord une date dans le calendrier.</div></div>
+          <div class="resa-eyebrow">3 — Vos coordonnées</div>
+          <form class="resa-form" id="resa-form" autocomplete="on">
+            <div class="row"><input type="text" name="firstname" placeholder="Prénom" required /><input type="text" name="lastname" placeholder="Nom" required /></div>
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="tel" name="phone" placeholder="Téléphone" />
+            <div class="resa-summary" id="resa-summary" style="display:none;">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg>
+              <div id="resa-summary-text">—</div>
+            </div>
+            <button type="submit" class="resa-confirm" id="resa-confirm" disabled>Confirmer ma réservation →</button>
+          </form>
+          <div class="resa-success" id="resa-success">
+            <div class="check">✓</div>
+            <h4>Réservation confirmée !</h4>
+            <p id="resa-success-text">Un email de confirmation arrive sur votre boîte.</p>
+            <a class="ghost" href="#" onclick="resetResa();return false;">Réserver un autre cours</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" style="color:#fff;">
+          <svg class="brand-mark" viewBox="-50 -50 100 100"><use href="#brand-mark"/></svg>
+          <span class="brand-name">Florescence Yoga</span>
+        </a>
+        <p>Studio de yoga dynamique à Lavérune. Pour un corps fort, libre et un esprit apaisé.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/florescence_yoga/" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="mailto:contact@florescenceyoga.fr" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="cours.html">Nos cours</a></li>
+          <li><a href="tarifs.html">Tarifs</a></li>
+          <li><a href="reservation.html">Cours d'essai</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Pratique</h5>
+        <ul>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="cours.html#planning">Planning</a></li>
+          <li><a href="contact.html">FAQ</a></li>
+          <li><a href="contact.html">Annulation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>12 rue de Perpignan</li>
+          <li>34880 Lavérune</li>
+          <li><a href="tel:0782332408">07 82 33 24 08</a></li>
+          <li><a href="https://www.instagram.com/florescence_yoga/" target="_blank" rel="noopener">@florescence_yoga</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Florescence Yoga · Tous droits réservés</span>
+      <div class="ornament-row">
+        <svg width="22" height="22" viewBox="-50 -50 100 100" fill="#F5C840"><use href="#flower-daisy"/></svg>
+        <svg width="22" height="22" viewBox="-50 -50 100 100" fill="#F09898"><use href="#flower-bloom"/></svg>
+        <svg width="22" height="22" viewBox="-50 -50 100 100" fill="#A065B5"><use href="#flower-daisy"/></svg>
+      </div>
+      <span><a href="#" style="color:inherit;">Mentions légales</a> · <a href="#" style="color:inherit;">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const COLLECTIVE_BY_DAY = {
+    2: [{t:'19:00', label:'Soir', cap: 8}],
+    4: [{t:'18:30', label:'Soir', cap: 8}],
+    6: [{t:'10:00', label:'Matin', cap: 8}],
+  };
+  const PARTICULIER_BY_DAY = {
+    1: [{t:'14:00', cap:1},{t:'16:00', cap:1},{t:'17:30', cap:1}],
+    2: [{t:'09:00', cap:1},{t:'14:00', cap:1}],
+    3: [{t:'14:00', cap:1},{t:'16:00', cap:1}],
+    4: [{t:'09:00', cap:1},{t:'14:00', cap:1}],
+    5: [{t:'09:00', cap:1},{t:'14:00', cap:1},{t:'16:00', cap:1}],
+  };
+  const SERVICES = {
+    essai:        { name: "Cours d'essai gratuit", price: 0,  duration: 75 },
+    collectif:    { name: "Cours collectif",        price: 15, duration: 75 },
+    particulier:  { name: "Cours particulier",      price: 55, duration: 60 },
+  };
+  function seededFull(date, t){ const k = date.getDate()*31 + date.getMonth()*7 + (t.charCodeAt(0)||0); return (k%11)===0; }
+  const state = { service:'essai', view:new Date(), selectedDate:null, selectedSlot:null };
+  state.view.setDate(1); state.view.setHours(0,0,0,0);
+  const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+  const MAX_VIEW = new Date(TODAY.getFullYear(), TODAY.getMonth()+3, 1);
+  const FR_MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const FR_DAYS_LONG = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  function getSlotsForDate(d){ if(!d) return []; const dow=d.getDay(); if(state.service==='particulier') return PARTICULIER_BY_DAY[dow]||[]; return COLLECTIVE_BY_DAY[dow]||[]; }
+  function isAvail(d){ if(d<TODAY) return false; return getSlotsForDate(d).length>0; }
+  function renderCal(){
+    const grid=document.getElementById('cal-grid'); const monthEl=document.getElementById('cal-month');
+    monthEl.textContent = FR_MONTHS[state.view.getMonth()]+' '+state.view.getFullYear();
+    document.getElementById('cal-prev').disabled = new Date(state.view.getFullYear(), state.view.getMonth()-1, 1) < new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+    document.getElementById('cal-next').disabled = state.view >= MAX_VIEW;
+    grid.innerHTML='';
+    const firstDow = state.view.getDay()===0 ? 6 : state.view.getDay()-1;
+    const days = new Date(state.view.getFullYear(), state.view.getMonth()+1, 0).getDate();
+    for(let i=0;i<firstDow;i++){ const e=document.createElement('div'); e.className='cal-day empty'; grid.appendChild(e); }
+    for(let d=1; d<=days; d++){
+      const date=new Date(state.view.getFullYear(), state.view.getMonth(), d); date.setHours(0,0,0,0);
+      const btn=document.createElement('button'); btn.className='cal-day'; btn.type='button'; btn.textContent=d;
+      if(date<TODAY) btn.classList.add('past');
+      else if(!isAvail(date)) btn.classList.add('unavailable');
+      else btn.classList.add('available');
+      if(date.getTime()===TODAY.getTime()) btn.classList.add('today');
+      if(state.selectedDate && date.getTime()===state.selectedDate.getTime()) btn.classList.add('selected');
+      btn.addEventListener('click', ()=>{ state.selectedDate=date; state.selectedSlot=null; renderCal(); renderSlots(); updateSummary(); });
+      grid.appendChild(btn);
+    }
+  }
+  function renderSlots(){
+    const host=document.getElementById('slots-host');
+    const dayLabel=document.getElementById('resa-day-label'); const dayMeta=document.getElementById('resa-day-meta');
+    if(!state.selectedDate){ host.innerHTML='<div class="slots-empty">Choisissez d\'abord une date dans le calendrier.</div>'; dayLabel.textContent='Sélectionnez une date'; dayMeta.textContent='Pastilles oranges = créneaux libres'; return; }
+    const d=state.selectedDate;
+    dayLabel.textContent = FR_DAYS_LONG[d.getDay()]+' '+d.getDate()+' '+FR_MONTHS[d.getMonth()].toLowerCase();
+    const slots=getSlotsForDate(d);
+    if(slots.length===0){ host.innerHTML='<div class="slots-empty">Aucun créneau ce jour-là.</div>'; dayMeta.textContent='Choisissez un autre jour'; return; }
+    dayMeta.textContent = slots.length+' créneau'+(slots.length>1?'x':'')+' disponible'+(slots.length>1?'s':'');
+    host.innerHTML=''; const wrap=document.createElement('div'); wrap.className='slots';
+    slots.forEach(s=>{
+      const btn=document.createElement('button'); btn.className='slot'; btn.type='button';
+      const full=seededFull(d,s.t); const dur=SERVICES[state.service].duration;
+      btn.innerHTML = s.t+'<small>'+(full?'Complet':(s.cap?(s.cap===1?'Individuel':s.cap+' places'):''))+' · '+dur+'min</small>';
+      if(full) btn.disabled=true;
+      if(state.selectedSlot===s.t) btn.classList.add('selected');
+      btn.addEventListener('click', ()=>{ state.selectedSlot=s.t; renderSlots(); updateSummary(); });
+      wrap.appendChild(btn);
+    });
+    host.appendChild(wrap);
+  }
+  function updateSummary(){
+    const sum=document.getElementById('resa-summary'); const txt=document.getElementById('resa-summary-text'); const btn=document.getElementById('resa-confirm');
+    if(state.selectedDate && state.selectedSlot){
+      const svc=SERVICES[state.service]; const d=state.selectedDate;
+      const dStr=FR_DAYS_LONG[d.getDay()]+' '+d.getDate()+' '+FR_MONTHS[d.getMonth()].toLowerCase();
+      const p=svc.price===0?'Gratuit':svc.price+'€';
+      txt.innerHTML='<strong>'+svc.name+'</strong> — '+dStr+' à <strong>'+state.selectedSlot+'</strong> · '+p;
+      sum.style.display='flex'; btn.disabled=false;
+    } else { sum.style.display='none'; btn.disabled=true; }
+  }
+  document.querySelectorAll('.service-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.service-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active'); state.service=tab.dataset.service;
+      state.selectedDate=null; state.selectedSlot=null; renderCal(); renderSlots(); updateSummary();
+    });
+  });
+  document.getElementById('cal-prev').addEventListener('click', ()=>{ state.view=new Date(state.view.getFullYear(), state.view.getMonth()-1, 1); renderCal(); });
+  document.getElementById('cal-next').addEventListener('click', ()=>{ state.view=new Date(state.view.getFullYear(), state.view.getMonth()+1, 1); renderCal(); });
+  document.getElementById('resa-form').addEventListener('submit', e=>{
+    e.preventDefault(); if(!state.selectedDate||!state.selectedSlot) return;
+    const fd=new FormData(e.target); const fname=fd.get('firstname'); const svc=SERVICES[state.service]; const d=state.selectedDate;
+    document.getElementById('resa-form').style.display='none';
+    document.querySelectorAll('.resa-right .resa-eyebrow, .resa-right .resa-title, .resa-day-pick, .slots-h, #slots-host').forEach(el=>el.style.display='none');
+    document.getElementById('resa-success-text').innerHTML='Merci <strong>'+fname+'</strong>, votre <strong>'+svc.name.toLowerCase()+'</strong> du '+FR_DAYS_LONG[d.getDay()].toLowerCase()+' '+d.getDate()+' '+FR_MONTHS[d.getMonth()].toLowerCase()+' à '+state.selectedSlot+' est confirmé. Un email de rappel arrive bientôt.';
+    document.getElementById('resa-success').classList.add('show');
+  });
+  window.resetResa=function(){ state.selectedDate=null; state.selectedSlot=null;
+    document.getElementById('resa-form').reset();
+    document.getElementById('resa-form').style.display='flex';
+    document.querySelectorAll('.resa-right .resa-eyebrow, .resa-right .resa-title, .resa-day-pick, .slots-h, #slots-host').forEach(el=>el.style.display='');
+    document.getElementById('resa-success').classList.remove('show'); renderCal(); renderSlots(); updateSummary();
+  };
+  renderCal(); renderSlots(); updateSummary();
+})();
+</script>
+</body>
+</html>

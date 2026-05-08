@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Nos cours — Florescence Yoga</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<!-- ═════════════ Reusable floral SVGs (defs) ═════════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 5-petal daisy -->
+    <symbol id="flower-daisy" viewBox="-50 -50 100 100">
+      <g>
+        <ellipse cx="0" cy="-28" rx="14" ry="22" />
+        <ellipse cx="27" cy="-9"  rx="14" ry="22" transform="rotate(72 27 -9)" />
+        <ellipse cx="17" cy="23"  rx="14" ry="22" transform="rotate(144 17 23)" />
+        <ellipse cx="-17" cy="23" rx="14" ry="22" transform="rotate(216 -17 23)" />
+        <ellipse cx="-27" cy="-9" rx="14" ry="22" transform="rotate(288 -27 -9)" />
+      </g>
+      <circle cx="0" cy="0" r="10" fill="#F5C840"/>
+    </symbol>
+    <!-- 6-petal bloom -->
+    <symbol id="flower-bloom" viewBox="-50 -50 100 100">
+      <g>
+        <ellipse cx="0" cy="-26" rx="16" ry="22"/>
+        <ellipse cx="22" cy="-13" rx="16" ry="22" transform="rotate(60 22 -13)"/>
+        <ellipse cx="22" cy="13"  rx="16" ry="22" transform="rotate(120 22 13)"/>
+        <ellipse cx="0" cy="26"   rx="16" ry="22" transform="rotate(180 0 26)"/>
+        <ellipse cx="-22" cy="13" rx="16" ry="22" transform="rotate(240 -22 13)"/>
+        <ellipse cx="-22" cy="-13" rx="16" ry="22" transform="rotate(300 -22 -13)"/>
+      </g>
+      <circle cx="0" cy="0" r="9" fill="#1F5C42"/>
+    </symbol>
+    <!-- Tulip -->
+    <symbol id="flower-tulip" viewBox="-50 -50 100 100">
+      <path d="M-22 -10 Q-22 -38 0 -42 Q22 -38 22 -10 Q22 18 0 22 Q-22 18 -22 -10Z"/>
+      <path d="M-12 -8 Q-12 -28 0 -32 Q12 -28 12 -8 Q12 14 0 18 Q-12 14 -12 -8Z" opacity="0.4" fill="#fff"/>
+      <path d="M0 22 Q0 36 6 44" stroke="#1F5C42" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M2 32 Q14 30 18 22" stroke="#1F5C42" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <!-- Leaf sprig -->
+    <symbol id="leaf-sprig" viewBox="-50 -50 100 100">
+      <path d="M0 40 Q0 -10 0 -40" stroke="#1F5C42" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-12" cy="-22" rx="11" ry="6" transform="rotate(-30 -12 -22)" fill="#2A7A58"/>
+      <ellipse cx="14"  cy="-8"  rx="11" ry="6" transform="rotate(30 14 -8)" fill="#2A7A58"/>
+      <ellipse cx="-14" cy="6"   rx="11" ry="6" transform="rotate(-30 -14 6)" fill="#2A7A58"/>
+      <ellipse cx="12"  cy="22"  rx="11" ry="6" transform="rotate(30 12 22)" fill="#2A7A58"/>
+    </symbol>
+    <!-- Dot scatter -->
+    <symbol id="dot-cluster" viewBox="-50 -50 100 100">
+      <circle cx="-20" cy="-20" r="4"/>
+      <circle cx="10" cy="-30" r="3"/>
+      <circle cx="25" cy="-5" r="5"/>
+      <circle cx="-30" cy="10" r="3"/>
+      <circle cx="0" cy="20" r="4"/>
+      <circle cx="20" cy="28" r="3"/>
+    </symbol>
+    <!-- Logo monogram -->
+    <symbol id="brand-mark" viewBox="-50 -50 100 100">
+      <g fill="#2A7A58">
+        <ellipse cx="0" cy="-22" rx="11" ry="18"/>
+        <ellipse cx="19" cy="-7" rx="11" ry="18" transform="rotate(72 19 -7)"/>
+        <ellipse cx="12" cy="18" rx="11" ry="18" transform="rotate(144 12 18)"/>
+        <ellipse cx="-12" cy="18" rx="11" ry="18" transform="rotate(216 -12 18)"/>
+        <ellipse cx="-19" cy="-7" rx="11" ry="18" transform="rotate(288 -19 -7)"/>
+      </g>
+      <circle cx="0" cy="0" r="7" fill="#F5C840"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<header class="site" data-screen-label="Header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="-50 -50 100 100"><use href="#brand-mark"/></svg>
+      <span class="brand-name">Florescence Yoga</span>
+    </a>
+    <ul>
+        <li><a class="link" href="index.html">Accueil</a></li>
+        <li><a class="link active" href="cours.html">Cours</a></li>
+        <li><a class="link" href="tarifs.html">Tarifs</a></li>
+        <li><a class="link" href="reservation.html">Réservation</a></li>
+        <li><a class="link" href="contact.html">Contact</a></li>
+    </ul>
+    <a class="cta" href="reservation.html">Cours d'essai gratuit <span class="arr">→</span></a>
+  </div>
+</header>
+<section class="hero" style="padding:60px 0 30px;">
+  <div class="container" style="text-align:center;">
+    <div class="eyebrow" style="color:var(--coral); font-weight:700; font-size:13px; letter-spacing:1.6px; text-transform:uppercase; margin-bottom:14px;">Nos cours</div>
+    <h1 class="headline" style="font-size:clamp(40px,5vw,64px);">Une pratique<br/>qui vous ressemble</h1>
+    <p class="sub" style="margin:0 auto;">Choisissez la formule qui correspond à votre rythme, vos objectifs et votre niveau.</p>
+  </div>
+</section>
+
+<section class="cours" id="cours" data-screen-label="Cours">
+  <div class="container">
+    <div class="cours-grid">
+      <article class="card-cours violet">
+        <svg class="floral-corner" viewBox="-50 -50 100 100" fill="#A065B5"><use href="#flower-bloom"/></svg>
+        <div class="label"><span class="dot"></span>Format groupe</div>
+        <h3>Cours collectifs</h3>
+        <p>Séances de yoga dynamique en petit groupe (max 8 personnes), dans une ambiance bienveillante et énergisante.</p>
+        <ul class="feat-list">
+          <li>3 créneaux par semaine — mardi, jeudi, samedi</li>
+          <li>Tous niveaux, du débutant au confirmé</li>
+          <li>Tapis &amp; matériel fournis</li>
+          <li>Adaptations posturales individuelles</li>
+        </ul>
+        <div class="price-row"><div class="price">15€<small>/séance</small></div><a class="btn-card" href="reservation.html">Voir le planning →</a></div>
+      </article>
+      <article class="card-cours coral">
+        <svg class="floral-corner" viewBox="-50 -50 100 100" fill="#F07050"><use href="#flower-daisy"/></svg>
+        <div class="label"><span class="dot"></span>Format individuel</div>
+        <h3>Cours particuliers</h3>
+        <p>Séance entièrement personnalisée pour un travail postural ciblé, post-blessure ou simplement pour progresser à votre rythme.</p>
+        <ul class="feat-list">
+          <li>Bilan kiné &amp; objectifs personnels</li>
+          <li>Programme sur-mesure adapté à votre corps</li>
+          <li>À domicile ou au studio</li>
+          <li>Suivi entre les séances</li>
+        </ul>
+        <div class="price-row"><div class="price">55€<small>/séance</small></div><a class="btn-card" href="reservation.html">Réserver →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" data-screen-label="About">
+  <div class="container">
+    <div class="about-grid">
+      <div class="portrait"><div class="badge-pro"><span class="stars">★★★★★</span>Kiné &amp; Professeure de yoga</div></div>
+      <div class="about-copy">
+        <div class="eyebrow">Votre guide</div>
+        <h2>Rencontrez<br/><span class="name">Maude</span>.</h2>
+        <p class="lead">Masseure-kinésithérapeute depuis 2012, je vous propose des séances de yoga dynamique guidées par mon regard de kiné — force et souplesse en équilibre, muscles profonds engagés avec justesse.</p>
+        <div class="credentials">
+          <span class="cred"><span class="swatch" style="background:#2A7A58"></span> 13 ans d'expérience</span>
+          <span class="cred"><span class="swatch" style="background:#A065B5"></span> Vinyasa &amp; Hatha</span>
+          <span class="cred"><span class="swatch" style="background:#F07050"></span> Suivi personnalisé</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" style="color:#fff;">
+          <svg class="brand-mark" viewBox="-50 -50 100 100"><use href="#brand-mark"/></svg>
+          <span class="brand-name">Florescence Yoga</span>
+        </a>
+        <p>Studio de yoga dynamique à Lavérune. Pour un corps fort, libre et un esprit apaisé.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/florescence_yoga/" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="mailto:contact@florescenceyoga.fr" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="cours.html">Nos cours</a></li>
+          <li><a href="tarifs.html">Tarifs</a></li>
+          <li><a href="reservation.html">Cours d'essai</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Pratique</h5>
+        <ul>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="cours.html#planning">Planning</a></li>
+          <li><a href="contact.html">FAQ</a></li>
+          <li><a href="contact.html">Annulation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>12 rue de Perpignan</li>
+          <li>34880 Lavérune</li>
+          <li><a href="tel:0782332408">07 82 33 24 08</a></li>
+          <li><a href="https://www.instagram.com/florescence_yoga/" target="_blank" rel="noopener">@florescence_yoga</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Florescence Yoga · Tous droits réservés</span>
+      <div class="ornament-row">
+        <svg width="22" height="22" viewBox="-50 -50 100 100" fill="#F5C840"><use href="#flower-daisy"/></svg>
+        <svg width="22" height="22" viewBox="-50 -50 100 100" fill="#F09898"><use href="#flower-bloom"/></svg>
+        <svg width="22" height="22" viewBox="-50 -50 100 100" fill="#A065B5"><use href="#flower-daisy"/></svg>
+      </div>
+      <span><a href="#" style="color:inherit;">Mentions légales</a> · <a href="#" style="color:inherit;">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

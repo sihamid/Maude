@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!--
+  ╭─────────────────────────────────────────────────────────────────────╮
+  │  FLORESCENCE YOGA — Maquette de refonte (one-pager multi-pages)     │
+  │                                                                     │
+  │  PAGES (ancrées dans la nav)                                        │
+  │   1. #accueil      — Grand titre éditorial + grille bento           │
+  │   2. #studio       — Sticky scroll storytelling                     │
+  │   3. #cours        — Grille modulaire + filtres "énergie"           │
+  │   4. #planning     — Calendrier interactif + modale réservation     │
+  │   5. #tarifs       — Cartes tarifaires épurées                      │
+  │   6. #enseignante  — Bio éditoriale + timeline parcours             │
+  │   7. #journal      — Liste articles façon magazine                  │
+  │   8. #contact      — Formulaire + carte + horaires                  │
+  │                                                                     │
+  │  STACK RECOMMANDÉE pour la migration hors Wix                       │
+  │   • Framework      : Astro 5 (recommandé) / Next.js 15 alt.         │
+  │   • CMS            : Decap CMS (git-based, gratuit) / Sanity        │
+  │   • Hébergement    : Netlify ou Vercel (CDN edge, build instantané) │
+  │   • Réservation    : SimplyBook.me (yoga-friendly) ou Calendly      │
+  │   • Analytics      : Plausible (RGPD ok) plutôt que GA4             │
+  │   • Newsletter     : Buttondown ou MailerLite                       │
+  │                                                                     │
+  │  RECOMMANDATIONS SEO                                                │
+  │   1. sitemap.xml + robots.txt générés au build par Astro            │
+  │   2. Schema.org : LocalBusiness + Event (cours) + Person + FAQPage  │
+  │   3. Core Web Vitals : LCP < 2.5s, fonts en swap, images AVIF/WebP  │
+  │   4. Blog longue traîne : "yoga prénatal Lyon", "vinyasa débutant…" │
+  │   5. Fiche Google Business Profile + maillage interne fort          │
+  │   6. URLs propres /cours/vinyasa, balises hreflang si bilingue      │
+  ╰─────────────────────────────────────────────────────────────────────╯
+
+  META SEO (à activer au build, ici en commentaire pour la maquette)
+  <title>Florescence Yoga — Studio de yoga doux à Lyon | Cours d'essai</title>
+  <meta name="description" content="Studio de yoga ancré et contemporain à Lyon. Hatha, Vinyasa, Yin, Prénatal. Cours d'essai à tarif découverte. Ambiance éditoriale et professeurs diplômés." />
+  <meta property="og:title"       content="Florescence Yoga — Respirer. Revenir. Refleurir." />
+  <meta property="og:description" content="Studio boutique de yoga à Lyon. Cours d'essai, abonnements, ateliers saisonniers." />
+  <meta property="og:image"       content="/og/florescence-cover.jpg" />
+  <meta property="og:type"        content="website" />
+  <meta name="twitter:card"       content="summary_large_image" />
+
+  JSON-LD (exemple, à injecter via Astro layout)
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"LocalBusiness",
+    "@id":"https://florescence-yoga.fr/#studio",
+    "name":"Florescence Yoga",
+    "image":"https://florescence-yoga.fr/og/florescence-cover.jpg",
+    "address":{"@type":"PostalAddress","streetAddress":"12 rue des Capucins","postalCode":"69001","addressLocality":"Lyon","addressCountry":"FR"},
+    "telephone":"+33 4 78 00 00 00",
+    "openingHours":["Mo-Fr 07:00-21:00","Sa 09:00-13:00"],
+    "priceRange":"€€"
+  }
+  </script>
+-->
+
+<title>Florescence — studio de yoga · Lyon</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  /* Tokens — palette terreuse 2026, typo éditoriale */
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivoire:    '#F5F1EA',
+          creme:     '#EDE5D6',
+          mousse:    '#5C6B4A',
+          mousseDk:  '#3F4A33',
+          terracotta:'#C66B4F',
+          espresso:  '#2B231C',
+          encre:     '#1B1612',
+          mute:      '#8C8273',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'Georgia', 'serif'],
+          sans:  ['Inter',    'system-ui', 'sans-serif'],
+        },
+        letterSpacing: { tightest: '-0.04em', tighter: '-0.025em' },
+      }
+    }
+  };
+</script>
+
+<style>
+  /* ───────────── BASE ───────────── */
+  html { scroll-behavior: smooth; }
+  body {
+    background: #F5F1EA;
+    color: #2B231C;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Texture papier subtile en fond global */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.17  0 0 0 0 0.13  0 0 0 0 0.10  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  /* Tout doit s'afficher au-dessus du grain */
+  body > * { position: relative; z-index: 2; }
+
+  /* ───────────── CURSEUR CUSTOM (desktop only) ───────────── */
+  @media (hover: hover) and (pointer: fine) {
+    body { cursor: none; }
+    a, button, input, textarea, select, [role="button"], .cursor-target { cursor: none; }
+    #cursor-dot, #cursor-ring {
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+    #cursor-dot  { width: 6px;  height: 6px;  background: #2B231C; transition: transform .15s ease-out; }
+    #cursor-ring { width: 36px; height: 36px; border: 1px solid #2B231C66; transition: transform .25s ease-out, width .25s, height .25s, background .25s; }
+    body.cursor-hover #cursor-ring { width: 60px; height: 60px; background: #C66B4F22; border-color: #C66B4F; }
+  }
+
+  /* ───────────── ANIMATIONS ───────────── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease-out, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .08s; }
+  .reveal-delay-2 { transition-delay: .16s; }
+  .reveal-delay-3 { transition-delay: .24s; }
+  .reveal-delay-4 { transition-delay: .32s; }
+
+  /* Reveal de texte ligne par ligne (sur les très gros titres) */
+  .line-reveal { display: block; overflow: hidden; }
+  .line-reveal > span {
+    display: inline-block;
+    transform: translateY(110%);
+    transition: transform 1.1s cubic-bezier(.2,.7,.15,1);
+  }
+  .line-reveal.in > span { transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .line-reveal > span { transition: none !important; transform: none !important; opacity: 1 !important; }
+    html { scroll-behavior: auto; }
+    .marquee__track { animation: none !important; }
+  }
+
+  /* ───────────── MARQUEE ───────────── */
+  .marquee { overflow: hidden; }
+  .marquee__track {
+    display: flex; gap: 3rem;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ───────────── HOVER LENT (transitions douces 600ms) ───────────── */
+  a, button, .hover-slow { transition: color .6s ease-out, background-color .6s ease-out, border-color .6s ease-out, transform .6s ease-out, opacity .6s ease-out; }
+
+  /* Soulignement éditorial */
+  .editorial-link {
+    position: relative; display: inline-block;
+  }
+  .editorial-link::after {
+    content: ''; position: absolute;
+    left: 0; right: 0; bottom: -2px; height: 1px;
+    background: currentColor;
+    transform-origin: right center;
+    transform: scaleX(1);
+    transition: transform .6s cubic-bezier(.7,0,.2,1);
+  }
+  .editorial-link:hover::after { transform: scaleX(0); transform-origin: left center; }
+
+  /* ───────────── FOCUS A11Y ───────────── */
+  *:focus-visible {
+    outline: 2px solid #C66B4F;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* ───────────── CARTE BENTO ───────────── */
+  .bento-card {
+    background: #FBF7EF;
+    border: 1px solid #2B231C12;
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease-out, border-color .6s ease-out;
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 48px -32px #2B231C2A;
+    border-color: #2B231C28;
+  }
+
+  /* Cartes cours — overlay info en hover */
+  .cours-card { position: relative; overflow: hidden; }
+  .cours-card .cours-meta {
+    position: absolute; inset: auto 0 0 0;
+    background: #2B231C; color: #F5F1EA;
+    padding: 1.25rem 1.5rem;
+    transform: translateY(101%);
+    transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .cours-card:hover .cours-meta,
+  .cours-card:focus-within .cours-meta { transform: translateY(0); }
+
+  /* ───────────── CALENDRIER ───────────── */
+  .slot {
+    border: 1px solid #2B231C20;
+    background: #FBF7EF;
+    padding: .55rem .65rem;
+    border-radius: 10px;
+    text-align: left;
+    width: 100%;
+    transition: all .35s ease-out;
+    line-height: 1.2;
+  }
+  .slot:hover { background: #5C6B4A; color: #F5F1EA; border-color: #5C6B4A; transform: translateY(-1px); }
+  .slot[data-essai="1"]::after {
+    content: '·'; margin-left: .35rem;
+    color: #C66B4F; font-weight: 700; font-size: 1rem;
+  }
+  .slot[data-energie="doux"]       { border-left: 3px solid #C66B4F; }
+  .slot[data-energie="tonique"]    { border-left: 3px solid #5C6B4A; }
+  .slot[data-energie="meditatif"]  { border-left: 3px solid #2B231C; }
+
+  /* ───────────── MOT GÉANT FOOTER ───────────── */
+  .signature {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(5rem, 22vw, 24rem);
+    line-height: .85;
+    letter-spacing: -0.06em;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+
+  /* ───────────── SCROLL PROGRESS ───────────── */
+  #scroll-progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px; width: 0%;
+    background: #C66B4F;
+    z-index: 100;
+    transition: width .15s linear;
+  }
+
+  /* ───────────── MOBILE NAV ───────────── */
+  details[data-menu] > summary { list-style: none; cursor: pointer; }
+  details[data-menu] > summary::-webkit-details-marker { display: none; }
+
+  /* Sélection */
+  ::selection { background: #C66B4F; color: #F5F1EA; }
+
+  /* Optical sizing pour les très gros titres */
+  .display { font-variation-settings: "opsz" 144, "SOFT" 50; }
+
+  /* Numéros de section */
+  .section-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: #8C8273;
+  }
+</style>
+</head>
+
+<body class="overflow-x-hidden">
+
+<!-- ══════════════ CURSEURS CUSTOM ══════════════ -->
+<div id="cursor-ring" aria-hidden="true"></div>
+<div id="cursor-dot"  aria-hidden="true"></div>
+
+<!-- ══════════════ SCROLL PROGRESS ══════════════ -->
+<div id="scroll-progress" role="presentation"></div>
+
+<!-- ══════════════ HEADER STICKY ══════════════ -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-ivoire/70 border-b border-espresso/10">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-14 flex items-center justify-between">
+    <a href="#accueil" class="font-serif italic text-[22px] tracking-tighter text-espresso">florescence<span class="text-terracotta">.</span></a>
+
+    <nav aria-label="Principale" class="hidden md:flex items-center gap-7 text-[13px] tracking-wide text-espresso/80">
+      <a href="#studio"      class="editorial-link hover:text-espresso">Le studio</a>
+      <a href="#cours"       class="editorial-link hover:text-espresso">Cours</a>
+      <a href="#planning"    class="editorial-link hover:text-espresso">Planning</a>
+      <a href="#tarifs"      class="editorial-link hover:text-espresso">Tarifs</a>
+      <a href="#enseignante" class="editorial-link hover:text-espresso">Enseignante</a>
+      <a href="#journal"     class="editorial-link hover:text-espresso">Journal</a>
+      <a href="#contact"     class="editorial-link hover:text-espresso">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#planning" class="hidden sm:inline-flex items-center gap-2 px-4 h-9 rounded-full border border-espresso/40 hover:bg-espresso hover:text-ivoire text-[12px] tracking-wider uppercase">
+        Cours d'essai
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h8M5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+
+      <details data-menu class="md:hidden relative">
+        <summary class="w-9 h-9 grid place-items-center rounded-full border border-espresso/30">
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M0 1h14M0 5h14M0 9h14" stroke="currentColor" stroke-width="1.2"/></svg>
+        </summary>
+        <div class="absolute right-0 top-12 w-60 bg-ivoire border border-espresso/15 rounded-xl p-4 shadow-xl">
+          <a href="#studio"      class="block py-2 text-sm">Le studio</a>
+          <a href="#cours"       class="block py-2 text-sm">Cours</a>
+          <a href="#planning"    class="block py-2 text-sm">Planning</a>
+          <a href="#tarifs"      class="block py-2 text-sm">Tarifs</a>
+          <a href="#enseignante" class="block py-2 text-sm">Enseignante</a>
+          <a href="#journal"     class="block py-2 text-sm">Journal</a>
+          <a href="#contact"     class="block py-2 text-sm">Contact</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   01 — ACCUEIL                                                       -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<section id="accueil" data-screen-label="01 Accueil" class="relative max-w-[1400px] mx-auto px-6 lg:px-10 pt-20 lg:pt-32 pb-16">
+
+  <!-- Forme blob organique en décor -->
+  <svg class="absolute -top-10 right-0 w-[44vw] max-w-[680px] opacity-[0.18] pointer-events-none" viewBox="0 0 600 600" aria-hidden="true">
+    <path fill="#5C6B4A" d="M421.3,99.5c52,40.3,82.8,109.7,79.5,176.4c-3.3,66.7-40.7,130.7-94.3,167.5c-53.6,36.8-123.4,46.4-186.7,32.6c-63.3-13.8-120.1-50.9-152.6-105.8c-32.5-54.9-40.7-127.6-15.4-186.6C76.9,124.6,135.3,79.4,201,67.8C266.7,56.2,339.6,78.2,376.3,86.8C413,95.4,413.6,90.6,421.3,99.5z"/>
+  </svg>
+  <!-- Tracé main levée -->
+  <svg class="absolute -bottom-6 left-[-4%] w-[58%] opacity-30 pointer-events-none" viewBox="0 0 800 60" aria-hidden="true">
+    <path d="M2 30 C 100 6, 220 56, 360 28 S 600 8, 798 32" stroke="#2B231C" stroke-width="1" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="flex items-center gap-3 mb-8">
+    <span class="section-num">01 — Accueil</span>
+    <span class="h-px w-16 bg-espresso/30"></span>
+    <span class="text-[11px] tracking-[.25em] uppercase text-mute">Lyon · 1ᵉʳ arrondissement</span>
+  </div>
+
+  <!-- Titre éditorial monumental -->
+  <h1 class="font-serif display text-espresso leading-[0.92] tracking-tightest" style="font-size: clamp(3.2rem, 9.5vw, 11rem); font-weight: 300;">
+    <span class="line-reveal"><span>Respirer.</span></span>
+    <span class="line-reveal"><span class="italic text-mousse" style="font-weight:300">Revenir.</span></span>
+    <span class="line-reveal"><span>Refleurir<span class="text-terracotta">.</span></span></span>
+  </h1>
+
+  <div class="mt-10 grid lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+    <p class="reveal lg:col-span-5 text-[17px] leading-relaxed text-espresso/85 max-w-[44ch]">
+      Studio boutique de yoga ancré au cœur de Lyon. Six pratiques douces ou toniques, un lieu lumineux, des professeurs diplômés. <em class="italic text-mousseDk">Le premier cours est offert au tarif découverte.</em>
+    </p>
+    <div class="reveal reveal-delay-2 lg:col-span-4 lg:col-start-9 flex flex-wrap gap-3">
+      <a href="#planning" class="inline-flex items-center gap-3 h-12 px-6 rounded-full bg-espresso text-ivoire text-[13px] tracking-wider uppercase hover:bg-terracotta">
+        Réserver un cours d'essai
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+      </a>
+      <a href="#cours" class="inline-flex items-center h-12 px-6 rounded-full border border-espresso/40 text-[13px] tracking-wider uppercase hover:border-espresso">
+        Découvrir les cours
+      </a>
+    </div>
+  </div>
+
+  <!-- ───────── BENTO GRID ───────── -->
+  <div class="mt-16 grid grid-cols-1 sm:grid-cols-6 lg:grid-cols-12 gap-4 lg:gap-5 auto-rows-[minmax(140px,auto)]">
+
+    <!-- A. Prochain cours (live counter) -->
+    <article class="bento-card reveal sm:col-span-3 lg:col-span-4 lg:row-span-2 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+          <span class="text-[11px] tracking-[.25em] uppercase text-mute">En direct</span>
+        </div>
+        <p class="text-[13px] uppercase tracking-widest text-mute mb-2">Prochain cours dans</p>
+        <p id="live-countdown" class="font-serif display text-espresso leading-none" style="font-size: clamp(3rem, 6vw, 5.5rem); font-weight:350;">2<span class="italic text-mousse">h</span>14</p>
+      </div>
+      <div class="mt-6 pt-6 border-t border-espresso/15">
+        <p class="font-serif text-[22px] leading-tight">Vinyasa <span class="italic text-mousse">flow doux</span></p>
+        <p class="text-sm text-espresso/70 mt-1">Aujourd'hui · 18h30 · avec Léa</p>
+        <a href="#planning" class="mt-3 inline-block text-[12px] tracking-widest uppercase editorial-link">Voir le planning →</a>
+      </div>
+    </article>
+
+    <!-- B. Cours d'essai CTA (terracotta) -->
+    <article class="bento-card reveal reveal-delay-1 sm:col-span-3 lg:col-span-4 bg-terracotta text-ivoire border-terracotta">
+      <p class="text-[11px] tracking-[.25em] uppercase opacity-80 mb-4">Pour commencer</p>
+      <p class="font-serif leading-[0.95]" style="font-size: clamp(2.2rem, 3vw, 3rem); font-weight:350;">
+        Un premier cours,<br>
+        <span class="italic">à votre rythme.</span>
+      </p>
+      <p class="mt-4 text-[14px] opacity-90 max-w-[28ch]">Tarif découverte 12€ · sans engagement · tout niveau.</p>
+      <a href="#planning" class="mt-5 inline-flex items-center gap-2 text-[13px] tracking-widest uppercase editorial-link">Réserver →</a>
+    </article>
+
+    <!-- C. Portrait enseignante -->
+    <a href="#enseignante" class="bento-card reveal reveal-delay-2 sm:col-span-3 lg:col-span-4 p-0 overflow-hidden group block">
+      <div class="aspect-[4/5] relative">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&auto=format&fit=crop" alt="Portrait de Léa, enseignante de yoga, lumière douce, regard apaisé" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[1200ms]" />
+        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/85 via-espresso/30 to-transparent text-ivoire">
+          <p class="text-[10px] tracking-[.25em] uppercase opacity-80">L'enseignante</p>
+          <p class="font-serif text-2xl leading-tight">Léa Marchand <span class="italic font-light opacity-90">— 12 ans de pratique</span></p>
+        </div>
+      </div>
+    </a>
+
+    <!-- D. Citation -->
+    <article class="bento-card reveal sm:col-span-6 lg:col-span-5 bg-creme border-espresso/15 flex flex-col justify-center">
+      <svg class="w-6 h-6 text-mousse mb-4" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 7.5C7 9 5.5 11 5.5 14.5c0 1.5 1 2.5 2.5 2.5s2.5-1 2.5-2.5S9.5 12 8.5 12c0-1.5 1-3 2.5-4l-1.5-.5zm9 0C16 9 14.5 11 14.5 14.5c0 1.5 1 2.5 2.5 2.5s2.5-1 2.5-2.5S18.5 12 17.5 12c0-1.5 1-3 2.5-4l-1.5-.5z"/></svg>
+      <p class="font-serif italic text-espresso leading-[1.15]" style="font-size: clamp(1.4rem, 2vw, 2rem); font-weight:350;">
+        On ne vient pas chercher la souplesse. On vient déposer ce qui pèse, et redécouvrir la façon dont on tient debout.
+      </p>
+      <p class="mt-5 text-[12px] tracking-widest uppercase text-mute">— Léa, fondatrice</p>
+    </article>
+
+    <!-- E. Mini-planning (3 prochains) -->
+    <article class="bento-card reveal reveal-delay-1 sm:col-span-3 lg:col-span-3 bg-ivoire">
+      <p class="text-[11px] tracking-[.25em] uppercase text-mute mb-4">Cette semaine</p>
+      <ul class="text-sm divide-y divide-espresso/10">
+        <li class="py-2.5 flex justify-between gap-2"><span><span class="font-serif text-base">Hatha</span> · doux<br><span class="text-xs text-mute">Mar · 09h00</span></span><span class="text-terracotta text-xs uppercase tracking-widest">Essai ·</span></li>
+        <li class="py-2.5 flex justify-between gap-2"><span><span class="font-serif text-base">Yin</span> · méditatif<br><span class="text-xs text-mute">Mer · 19h30</span></span></li>
+        <li class="py-2.5 flex justify-between gap-2"><span><span class="font-serif text-base">Vinyasa</span> · tonique<br><span class="text-xs text-mute">Jeu · 12h30</span></span></li>
+      </ul>
+    </article>
+
+    <!-- F. Mini galerie 3 carrés -->
+    <div class="reveal reveal-delay-2 sm:col-span-3 lg:col-span-4 grid grid-cols-3 gap-3">
+      <div class="aspect-square overflow-hidden rounded-xl"><img loading="lazy" alt="Détail de mains posées sur un tapis de yoga" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=300&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/></div>
+      <div class="aspect-square overflow-hidden rounded-xl"><img loading="lazy" alt="Plante d'intérieur dans la lumière du matin"           src="https://images.unsplash.com/photo-1463320726281-696a485928c7?w=300&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/></div>
+      <div class="aspect-square overflow-hidden rounded-xl"><img loading="lazy" alt="Texture lin et lumière naturelle"                       src="https://images.unsplash.com/photo-1604881991720-f91add269bed?w=300&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/></div>
+    </div>
+
+    <!-- G. Témoignage -->
+    <article class="bento-card reveal sm:col-span-6 lg:col-span-5 lg:col-start-8 bg-espresso text-ivoire border-espresso">
+      <p class="text-[10px] tracking-[.3em] uppercase text-creme/60 mb-4">Témoignage · Apolline, 34 ans</p>
+      <p class="font-serif text-[20px] leading-[1.3] mb-4" style="font-weight:350;">
+        “J'ai poussé la porte un peu sceptique. Trois mois plus tard, c'est devenu mon <em class="italic text-terracotta">rendez-vous non négociable</em> du mardi soir.”
+      </p>
+      <div class="flex items-center gap-2 text-creme/70 text-xs">
+        ★★★★★ <span class="ml-2">— 4 mois d'abonnement</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- ───────── MARQUEE ───────── -->
+  <div class="marquee mt-20 -mx-6 lg:-mx-10 border-y border-espresso/15 py-6">
+    <div class="marquee__track font-serif italic text-espresso/85" style="font-size: clamp(2rem, 4.5vw, 4rem); font-weight:300;">
+      <span class="flex items-center gap-12">
+        <span>Hatha</span><span class="text-terracotta">✦</span>
+        <span>Vinyasa</span><span class="text-terracotta">✦</span>
+        <span>Yin</span><span class="text-terracotta">✦</span>
+        <span>Prénatal</span><span class="text-terracotta">✦</span>
+        <span>Méditation</span><span class="text-terracotta">✦</span>
+        <span>Restoratif</span><span class="text-terracotta">✦</span>
+        <span>Souffle</span><span class="text-terracotta">✦</span>
+      </span>
+      <span class="flex items-center gap-12" aria-hidden="true">
+        <span>Hatha</span><span class="text-terracotta">✦</span>
+        <span>Vinyasa</span><span class="text-terracotta">✦</span>
+        <span>Yin</span><span class="text-terracotta">✦</span>
+        <span>Prénatal</span><span class="text-terracotta">✦</span>
+        <span>Méditation</span><span class="text-terracotta">✦</span>
+        <span>Restoratif</span><span class="text-terracotta">✦</span>
+        <span>Souffle</span><span class="text-terracotta">✦</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   02 — LE STUDIO (sticky scroll storytelling)                        -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<section id="studio" data-screen-label="02 Studio" class="relative bg-creme/40 border-y border-espresso/10">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 pt-20 pb-24">
+
+    <div class="flex items-center gap-3 mb-12">
+      <span class="section-num">02 — Le studio</span>
+      <span class="h-px w-16 bg-espresso/30"></span>
+    </div>
+
+    <h2 class="font-serif text-espresso leading-[0.95] tracking-tightest mb-16" style="font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight:300;">
+      Un lieu pensé comme<br>
+      <span class="italic text-mousse">une parenthèse</span> du réel.
+    </h2>
+
+    <div class="grid lg:grid-cols-12 gap-10">
+
+      <!-- IMAGE STICKY GAUCHE -->
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-24">
+          <figure class="aspect-[3/4] rounded-2xl overflow-hidden bg-espresso/5">
+            <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=900&auto=format&fit=crop" alt="Salle de yoga lumineuse, parquet bois, plantes, lumière du matin filtrant à travers de grandes fenêtres" loading="lazy" class="w-full h-full object-cover" />
+          </figure>
+          <p class="mt-4 text-[12px] tracking-widest uppercase text-mute flex justify-between">
+            <span>Studio · 12 rue des Capucins</span>
+            <span>↳ 70 m²</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- TEXTE QUI DÉFILE DROITE -->
+      <div class="lg:col-span-7 lg:pl-10 space-y-32 lg:space-y-44">
+
+        <article class="reveal">
+          <p class="section-num mb-3">i. Histoire</p>
+          <h3 class="font-serif text-3xl lg:text-4xl leading-tight mb-4" style="font-weight:350;">Né d'une lassitude des studios <span class="italic">trop bruyants</span>.</h3>
+          <p class="text-espresso/85 leading-relaxed">Florescence est né en 2021 d'un désir simple : créer un endroit où l'on entre sans se justifier, où la pratique n'est pas une performance, et où le silence reprend ses droits. Léa a transformé un ancien atelier de tailleur en un espace lumineux, ouvert à tous les corps, tous les rythmes.</p>
+        </article>
+
+        <article class="reveal">
+          <p class="section-num mb-3">ii. Philosophie</p>
+          <h3 class="font-serif text-3xl lg:text-4xl leading-tight mb-4" style="font-weight:350;">Le yoga n'est pas une discipline du corps, c'est une <em class="italic">manière d'habiter le sien</em>.</h3>
+          <p class="text-espresso/85 leading-relaxed">On ne cherche ni la posture parfaite, ni la souplesse instagrammable. On apprend à écouter, à différencier l'effort de la tension, à revenir à soi sans s'y enfermer. Ici, le souffle précède toujours le mouvement.</p>
+        </article>
+
+        <article class="reveal">
+          <p class="section-num mb-3">iii. Valeurs</p>
+          <h3 class="font-serif text-3xl lg:text-4xl leading-tight mb-6" style="font-weight:350;">Ce qui nous tient debout.</h3>
+          <ul class="space-y-5">
+            <li class="grid grid-cols-[auto_1fr] gap-5 items-baseline">
+              <span class="font-serif italic text-terracotta text-2xl">i.</span>
+              <div><p class="font-medium">L'inclusivité réelle.</p><p class="text-sm text-espresso/70 mt-1">Tous les corps sont les bienvenus, sans condition de souplesse, d'âge ou de niveau.</p></div>
+            </li>
+            <li class="grid grid-cols-[auto_1fr] gap-5 items-baseline">
+              <span class="font-serif italic text-terracotta text-2xl">ii.</span>
+              <div><p class="font-medium">Petits groupes, attention vraie.</p><p class="text-sm text-espresso/70 mt-1">12 personnes maximum par cours, pour des ajustements individualisés.</p></div>
+            </li>
+            <li class="grid grid-cols-[auto_1fr] gap-5 items-baseline">
+              <span class="font-serif italic text-terracotta text-2xl">iii.</span>
+              <div><p class="font-medium">L'écologie comme évidence.</p><p class="text-sm text-espresso/70 mt-1">Tapis en caoutchouc naturel, savons solides, lessive locale, matériel à louer plutôt qu'à acheter.</p></div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="reveal">
+          <p class="section-num mb-3">iv. Le lieu</p>
+          <h3 class="font-serif text-3xl lg:text-4xl leading-tight mb-4" style="font-weight:350;">70 m² de parquet, 4 mètres sous plafond, <span class="italic text-mousse">trois grandes fenêtres au sud</span>.</h3>
+          <p class="text-espresso/85 leading-relaxed">Une salle principale, un vestiaire avec douches, une petite alcôve thé et tisanes. Le bois, le lin, la pierre. Pas d'écrans, pas de musique d'ambiance racoleuse. Juste ce qu'il faut.</p>
+          <div class="grid grid-cols-3 gap-3 mt-6">
+            <div class="aspect-square rounded-xl overflow-hidden"><img loading="lazy" alt="Détail mural" src="https://images.unsplash.com/photo-1591343395082-e120087004b4?w=400&auto=format&fit=crop" class="w-full h-full object-cover"/></div>
+            <div class="aspect-square rounded-xl overflow-hidden"><img loading="lazy" alt="Plantes et lumière"  src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=400&auto=format&fit=crop" class="w-full h-full object-cover"/></div>
+            <div class="aspect-square rounded-xl overflow-hidden"><img loading="lazy" alt="Coin tisanerie"     src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&auto=format&fit=crop" class="w-full h-full object-cover"/></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   03 — LES COURS                                                     -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<section id="cours" data-screen-label="03 Cours" class="relative max-w-[1400px] mx-auto px-6 lg:px-10 py-24">
+
+  <div class="flex items-center gap-3 mb-10">
+    <span class="section-num">03 — Cours</span>
+    <span class="h-px w-16 bg-espresso/30"></span>
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-10 items-end mb-12">
+    <h2 class="lg:col-span-7 font-serif text-espresso leading-[0.95] tracking-tightest" style="font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight:300;">
+      Six pratiques. <span class="italic text-mousse">Une seule</span> écoute.
+    </h2>
+    <p class="lg:col-span-4 lg:col-start-9 text-espresso/85 max-w-[40ch]">Chaque cours est pensé comme une porte d'entrée différente — selon votre énergie du jour, pas votre niveau.</p>
+  </div>
+
+  <!-- Filtres énergie -->
+  <div class="flex flex-wrap items-center gap-2 mb-10" role="tablist" aria-label="Filtrer par énergie">
+    <span class="text-[11px] tracking-[.25em] uppercase text-mute mr-3">Énergie</span>
+    <button data-filter="all"        class="filter-chip is-active px-4 h-9 rounded-full border border-espresso text-[12px] tracking-wider uppercase bg-espresso text-ivoire">Tout</button>
+    <button data-filter="doux"       class="filter-chip px-4 h-9 rounded-full border border-espresso/30 text-[12px] tracking-wider uppercase hover:border-terracotta hover:text-terracotta">Doux</button>
+    <button data-filter="tonique"    class="filter-chip px-4 h-9 rounded-full border border-espresso/30 text-[12px] tracking-wider uppercase hover:border-mousse hover:text-mousse">Tonique</button>
+    <button data-filter="meditatif"  class="filter-chip px-4 h-9 rounded-full border border-espresso/30 text-[12px] tracking-wider uppercase hover:border-espresso">Méditatif</button>
+  </div>
+
+  <!-- Grille modulaire de cartes -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 auto-rows-[260px]" id="cours-grid">
+
+    <article class="cours-card reveal lg:col-span-5 lg:row-span-2 rounded-2xl overflow-hidden bg-creme" data-energie="doux" tabindex="0">
+      <img loading="lazy" alt="Posture de Hatha, lumière douce" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&auto=format&fit=crop" class="w-full h-full object-cover"/>
+      <div class="absolute inset-0 p-7 flex flex-col justify-between bg-gradient-to-t from-espresso/40 to-transparent text-ivoire pointer-events-none">
+        <div class="flex justify-between text-[11px] tracking-[.25em] uppercase">
+          <span>Hatha · doux</span><span>01</span>
+        </div>
+        <h3 class="font-serif" style="font-size: clamp(2rem, 3vw, 3.2rem); font-weight:350; line-height:1;">Hatha</h3>
+      </div>
+      <div class="cours-meta">
+        <p class="font-serif italic text-2xl mb-3">L'ancrage du débutant</p>
+        <div class="grid grid-cols-3 text-[12px] tracking-widest uppercase opacity-90">
+          <span>75 min</span><span>Tous niveaux</span><span>Lundi · 09h</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cours-card reveal lg:col-span-4 rounded-2xl overflow-hidden bg-mousse text-ivoire p-7 flex flex-col justify-between" data-energie="tonique" tabindex="0">
+      <div class="flex justify-between text-[11px] tracking-[.25em] uppercase opacity-90"><span>Vinyasa · tonique</span><span>02</span></div>
+      <div>
+        <h3 class="font-serif" style="font-size: clamp(2rem, 3vw, 3.2rem); font-weight:350; line-height:1;">Vinyasa</h3>
+        <p class="font-serif italic mt-2 opacity-90">flow, souffle, transpiration douce</p>
+      </div>
+      <div class="cours-meta">
+        <p class="font-serif italic text-2xl mb-3">Le mouvement comme méditation</p>
+        <div class="grid grid-cols-3 text-[12px] tracking-widest uppercase opacity-90">
+          <span>60 min</span><span>Intermédiaire</span><span>Mar · 18h30</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cours-card reveal lg:col-span-3 rounded-2xl overflow-hidden bg-terracotta text-ivoire p-7 flex flex-col justify-between" data-energie="meditatif" tabindex="0">
+      <div class="flex justify-between text-[11px] tracking-[.25em] uppercase opacity-90"><span>Yin · méditatif</span><span>03</span></div>
+      <div>
+        <h3 class="font-serif" style="font-size: clamp(2rem, 2.8vw, 3rem); font-weight:350; line-height:1;">Yin</h3>
+        <p class="font-serif italic mt-2 opacity-90">postures longues, fascias</p>
+      </div>
+      <div class="cours-meta">
+        <p class="font-serif italic text-xl mb-3">Le relâchement profond</p>
+        <div class="grid grid-cols-2 text-[12px] tracking-widest uppercase opacity-90">
+          <span>90 min</span><span>Mer · 19h30</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cours-card reveal lg:col-span-3 rounded-2xl overflow-hidden bg-ivoire border border-espresso/15 p-7 flex flex-col justify-between" data-energie="doux" tabindex="0">
+      <div class="flex justify-between text-[11px] tracking-[.25em] uppercase text-mute"><span>Prénatal · doux</span><span>04</span></div>
+      <div>
+        <h3 class="font-serif text-espresso" style="font-size: clamp(2rem, 2.8vw, 2.8rem); font-weight:350; line-height:1;">Prénatal</h3>
+        <p class="font-serif italic mt-2 text-mousseDk">accompagner les transformations</p>
+      </div>
+      <div class="cours-meta">
+        <p class="font-serif italic text-xl mb-3">2ᵉ et 3ᵉ trimestres</p>
+        <div class="grid grid-cols-2 text-[12px] tracking-widest uppercase opacity-90">
+          <span>60 min</span><span>Sam · 10h</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cours-card reveal lg:col-span-3 rounded-2xl overflow-hidden bg-espresso text-ivoire p-7 flex flex-col justify-between" data-energie="meditatif" tabindex="0">
+      <div class="flex justify-between text-[11px] tracking-[.25em] uppercase opacity-80"><span>Méditation · méditatif</span><span>05</span></div>
+      <div>
+        <h3 class="font-serif" style="font-size: clamp(2rem, 2.6vw, 2.6rem); font-weight:350; line-height:1;">Méditation</h3>
+        <p class="font-serif italic mt-2 opacity-80">assise guidée, souffle</p>
+      </div>
+      <div class="cours-meta bg-terracotta">
+        <p class="font-serif italic text-xl mb-3">30 minutes pour s'asseoir.</p>
+        <div class="grid grid-cols-2 text-[12px] tracking-widest uppercase opacity-90">
+          <span>30 min</span><span>Jeu · 07h30</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cours-card reveal lg:col-span-3 rounded-2xl overflow-hidden bg-creme p-7 flex flex-col justify-between" data-energie="doux" tabindex="0">
+      <div class="flex justify-between text-[11px] tracking-[.25em] uppercase text-mute"><span>Restoratif · doux</span><span>06</span></div>
+      <div>
+        <h3 class="font-serif text-espresso" style="font-size: clamp(2rem, 2.6vw, 2.6rem); font-weight:350; line-height:1;">Restoratif</h3>
+        <p class="font-serif italic mt-2 text-mousseDk">bolsters, couvertures, silence</p>
+      </div>
+      <div class="cours-meta">
+        <p class="font-serif italic text-xl mb-3">Le repos comme pratique active.</p>
+        <div class="grid grid-cols-2 text-[12px] tracking-widest uppercase opacity-90">
+          <span>75 min</span><span>Ven · 19h</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <p class="mt-10 text-sm text-mute"><span class="text-terracotta">·</span> Créneaux marqués d'un point sont disponibles en cours d'essai.</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   04 — PLANNING & RÉSERVATION                                        -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<section id="planning" data-screen-label="04 Planning" class="relative bg-creme/50 border-y border-espresso/10">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 py-24">
+
+    <div class="flex items-center gap-3 mb-10">
+      <span class="section-num">04 — Planning</span>
+      <span class="h-px w-16 bg-espresso/30"></span>
+    </div>
+
+    <!-- Bandeau cours d'essai -->
+    <div class="reveal mb-10 rounded-2xl bg-espresso text-ivoire p-6 lg:p-7 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+      <div>
+        <p class="text-[11px] tracking-[.3em] uppercase text-creme/70">Pour votre première fois</p>
+        <p class="font-serif text-2xl lg:text-3xl mt-1" style="font-weight:350;">1ᵉʳ cours d'essai à <span class="italic text-terracotta">12€</span> — sans engagement.</p>
+      </div>
+      <a href="#" data-open-modal data-cours="Cours d'essai" data-creneau="à choisir" class="self-start lg:self-auto inline-flex items-center gap-2 h-11 px-5 rounded-full bg-terracotta text-ivoire text-[12px] tracking-widest uppercase hover:bg-ivoire hover:text-espresso">
+        Réserver mon essai →
+      </a>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7">
+        <h2 class="font-serif text-espresso leading-[0.95] tracking-tightest" style="font-size: clamp(2.5rem, 5.5vw, 5rem); font-weight:300;">
+          Choisir<br><span class="italic text-mousse">son créneau.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:flex lg:items-end">
+        <p class="text-espresso/85">Cliquez sur n'importe quel créneau pour ouvrir la réservation. Naviguez entre les semaines avec les flèches.</p>
+      </div>
+    </div>
+
+    <!-- Contrôles calendrier -->
+    <div class="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+      <div class="flex items-center gap-3">
+        <button id="prev-week" aria-label="Semaine précédente" class="w-10 h-10 rounded-full border border-espresso/30 grid place-items-center hover:bg-espresso hover:text-ivoire">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M11 6H1M5 1L1 6l4 5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+        <p id="week-label" class="font-serif text-xl">— —</p>
+        <button id="next-week" aria-label="Semaine suivante" class="w-10 h-10 rounded-full border border-espresso/30 grid place-items-center hover:bg-espresso hover:text-ivoire">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M7 1l4 5-4 5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2 items-center">
+        <span class="text-[11px] tracking-[.25em] uppercase text-mute mr-2">Filtrer</span>
+        <button data-cal-filter="all"       class="cal-chip is-active px-3 h-8 rounded-full border border-espresso bg-espresso text-ivoire text-[11px] tracking-widest uppercase">Tout</button>
+        <button data-cal-filter="doux"      class="cal-chip px-3 h-8 rounded-full border border-espresso/30 text-[11px] tracking-widest uppercase">Doux</button>
+        <button data-cal-filter="tonique"   class="cal-chip px-3 h-8 rounded-full border border-espresso/30 text-[11px] tracking-widest uppercase">Tonique</button>
+        <button data-cal-filter="meditatif" class="cal-chip px-3 h-8 rounded-full border border-espresso/30 text-[11px] tracking-widest uppercase">Méditatif</button>
+      </div>
+    </div>
+
+    <!-- Calendrier (desktop : grille jours, mobile : liste) -->
+    <div id="calendar" class="rounded-2xl border border-espresso/15 bg-ivoire overflow-hidden">
+      <!-- En-tête jours -->
+      <div class="hidden md:grid grid-cols-7 border-b border-espresso/15 bg-creme/50">
+        <!-- Rempli en JS -->
+      </div>
+      <div id="calendar-body" class="grid grid-cols-1 md:grid-cols-7 gap-px bg-espresso/10">
+        <!-- Rempli en JS -->
+      </div>
+    </div>
+
+    <p class="mt-5 text-xs text-mute flex flex-wrap gap-x-6 gap-y-2">
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm border-l-[3px] border-terracotta bg-ivoire"></span> Doux</span>
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm border-l-[3px] border-mousse bg-ivoire"></span> Tonique</span>
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm border-l-[3px] border-espresso bg-ivoire"></span> Méditatif</span>
+      <span class="flex items-center gap-2"><span class="text-terracotta">·</span> Cours d'essai disponible</span>
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   05 — TARIFS                                                        -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<section id="tarifs" data-screen-label="05 Tarifs" class="relative max-w-[1400px] mx-auto px-6 lg:px-10 py-24">
+
+  <div class="flex items-center gap-3 mb-10">
+    <span class="section-num">05 — Tarifs</span>
+    <span class="h-px w-16 bg-espresso/30"></span>
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-8 mb-14 items-end">
+    <h2 class="lg:col-span-8 font-serif text-espresso leading-[0.95] tracking-tightest" style="font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight:300;">
+      Tarifs justes. <span class="italic text-mousse">Sans piège.</span>
+    </h2>
+    <p class="lg:col-span-4 text-espresso/85 max-w-[40ch]">Pas d'engagement annuel. Vous pouvez changer ou suspendre votre abonnement chaque mois.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+    <!-- Cours d'essai (mis en avant) -->
+    <article class="reveal relative rounded-2xl bg-terracotta text-ivoire p-7 flex flex-col">
+      <span class="absolute -top-3 left-7 inline-flex items-center gap-1 bg-espresso text-ivoire px-3 py-1 rounded-full text-[10px] tracking-[.3em] uppercase">★ Recommandé</span>
+      <p class="text-[11px] tracking-[.3em] uppercase opacity-80">Cours d'essai</p>
+      <p class="font-serif mt-3 leading-none" style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight:300;">12<span class="opacity-60 text-2xl align-top ml-1">€</span></p>
+      <p class="mt-2 italic font-serif">la première séance</p>
+      <ul class="mt-6 space-y-2 text-sm opacity-95">
+        <li>· Tout type de cours</li>
+        <li>· Sans engagement</li>
+        <li>· Tapis et matériel inclus</li>
+      </ul>
+      <a href="#planning" class="mt-auto pt-6 inline-flex items-center gap-2 text-[12px] tracking-widest uppercase editorial-link">Réserver →</a>
+    </article>
+
+    <!-- Cours unique -->
+    <article class="reveal reveal-delay-1 rounded-2xl bg-ivoire border border-espresso/15 p-7 flex flex-col">
+      <p class="text-[11px] tracking-[.3em] uppercase text-mute">Cours unique</p>
+      <p class="font-serif text-espresso mt-3 leading-none" style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight:300;">22<span class="text-mute text-2xl align-top ml-1">€</span></p>
+      <p class="mt-2 italic font-serif text-mousseDk">la séance</p>
+      <ul class="mt-6 space-y-2 text-sm text-espresso/80">
+        <li>· Sans engagement</li>
+        <li>· Réservation 24h à l'avance</li>
+        <li>· Annulation gratuite J-12h</li>
+      </ul>
+      <a href="#planning" class="mt-auto pt-6 inline-flex items-center gap-2 text-[12px] tracking-widest uppercase editorial-link text-espresso">Réserver →</a>
+    </article>
+
+    <!-- Carte 10 cours -->
+    <article class="reveal reveal-delay-2 rounded-2xl bg-creme border border-espresso/15 p-7 flex flex-col">
+      <p class="text-[11px] tracking-[.3em] uppercase text-mute">Carte 10 cours</p>
+      <p class="font-serif text-espresso mt-3 leading-none" style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight:300;">180<span class="text-mute text-2xl align-top ml-1">€</span></p>
+      <p class="mt-2 italic font-serif text-mousseDk">soit 18€ / cours</p>
+      <ul class="mt-6 space-y-2 text-sm text-espresso/80">
+        <li>· Valable 4 mois</li>
+        <li>· Tous les cours</li>
+        <li>· Transférable une fois</li>
+      </ul>
+      <a href="#contact" class="mt-auto pt-6 inline-flex items-center gap-2 text-[12px] tracking-widest uppercase editorial-link text-espresso">Acheter →</a>
+    </article>
+
+    <!-- Abonnement mensuel -->
+    <article class="reveal reveal-delay-3 rounded-2xl bg-espresso text-ivoire p-7 flex flex-col">
+      <p class="text-[11px] tracking-[.3em] uppercase text-creme/70">Abonnement mensuel</p>
+      <p class="font-serif mt-3 leading-none" style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight:300;">95<span class="opacity-60 text-2xl align-top ml-1">€</span></p>
+      <p class="mt-2 italic font-serif opacity-80">par mois — illimité</p>
+      <ul class="mt-6 space-y-2 text-sm opacity-90">
+        <li>· Tous les cours, illimité</li>
+        <li>· Sans engagement, résiliable</li>
+        <li>· -10% sur les ateliers</li>
+      </ul>
+      <a href="#contact" class="mt-auto pt-6 inline-flex items-center gap-2 text-[12px] tracking-widest uppercase editorial-link">Souscrire →</a>
+    </article>
+  </div>
+
+  <p class="mt-10 text-sm text-mute max-w-[60ch]">
+    Tarifs solidaires sur demande pour étudiant·es, demandeur·euses d'emploi et carte CCAS — il suffit de nous écrire, sans justificatif requis.
+  </p>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   06 — L'ENSEIGNANTE                                                 -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<section id="enseignante" data-screen-label="06 Enseignante" class="relative bg-creme/40 border-y border-espresso/10">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 py-24">
+
+    <div class="flex items-center gap-3 mb-10">
+      <span class="section-num">06 — L'enseignante</span>
+      <span class="h-px w-16 bg-espresso/30"></span>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-10">
+
+      <!-- Portrait carré -->
+      <figure class="lg:col-span-5">
+        <div class="aspect-square rounded-2xl overflow-hidden bg-espresso/5">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&auto=format&fit=crop" alt="Portrait de Léa Marchand, enseignante de yoga, en lumière naturelle" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <figcaption class="mt-3 text-[12px] tracking-widest uppercase text-mute flex justify-between">
+          <span>Léa Marchand</span>
+          <span>↳ fondatrice & enseignante</span>
+        </figcaption>
+      </figure>
+
+      <!-- Bio en colonnes magazine -->
+      <div class="lg:col-span-7">
+        <h2 class="font-serif text-espresso leading-[0.92] tracking-tightest mb-8" style="font-size: clamp(2.5rem, 5.5vw, 5rem); font-weight:300;">
+          Léa enseigne le yoga<br>comme on tient<br><span class="italic text-mousse">une conversation.</span>
+        </h2>
+
+        <div class="columns-1 md:columns-2 gap-8 text-espresso/85 leading-relaxed [&>p]:mb-4 [&>p]:break-inside-avoid">
+          <p><span class="font-serif text-4xl float-left mr-2 mt-1 leading-none text-terracotta">D</span>iplômée de l'école Yoga Alliance 500h en Inde (Rishikesh, 2018), Léa pratique le yoga depuis ses années de danse contemporaine — un héritage qui colore son enseignement, attentif aux trajectoires plutôt qu'aux postures finales.</p>
+          <p>Elle a enseigné quatre ans à Berlin avant de rentrer à Lyon en 2021 pour fonder Florescence. Elle est également formée à l'anatomie fonctionnelle, au yoga prénatal et à la méditation Vipassana.</p>
+          <p>Sa pédagogie : peu de mots, des consignes précises, beaucoup de silence. Pas de sanskrit jeté en l'air pour faire savant. Pas de musique de spa. Du temps pour respirer entre deux postures.</p>
+          <p>Hors des tapis, Léa écrit le journal saisonnier du studio, anime des retraites en Ardèche deux fois par an, et collabore avec une ostéopathe lyonnaise sur des ateliers <em class="italic">corps & souffle</em>.</p>
+        </div>
+
+        <!-- Timeline parcours -->
+        <div class="mt-12">
+          <p class="section-num mb-5">Parcours</p>
+          <ol class="relative border-l border-espresso/20 pl-6 space-y-7">
+            <li class="relative">
+              <span class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-terracotta border-4 border-ivoire"></span>
+              <p class="font-serif text-xl">2024 — Formation yoga prénatal</p>
+              <p class="text-sm text-mute">100h, École de yoga De Gasquet, Paris</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-mousse border-4 border-ivoire"></span>
+              <p class="font-serif text-xl">2021 — Ouverture du studio Florescence</p>
+              <p class="text-sm text-mute">Lyon, 1ᵉʳ arrondissement</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-mousse border-4 border-ivoire"></span>
+              <p class="font-serif text-xl">2019 — Retraite Vipassana 10 jours</p>
+              <p class="text-sm text-mute">Centre Dhamma Mahi, Bourgogne</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-mousse border-4 border-ivoire"></span>
+              <p class="font-serif text-xl">2018 — Yoga Alliance 500h</p>
+              <p class="text-sm text-mute">Rishikesh Yog Peeth, Inde</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-espresso/40 border-4 border-ivoire"></span>
+              <p class="font-serif text-xl">2014–2017 — Compagnie de danse contemporaine</p>
+              <p class="text-sm text-mute">Cie. Les Tilleuls, Lyon</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   07 — JOURNAL                                                       -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<section id="journal" data-screen-label="07 Journal" class="relative max-w-[1400px] mx-auto px-6 lg:px-10 py-24">
+
+  <div class="flex items-center gap-3 mb-10">
+    <span class="section-num">07 — Journal</span>
+    <span class="h-px w-16 bg-espresso/30"></span>
+  </div>
+
+  <div class="grid lg:grid-cols-12 items-end gap-8 mb-12">
+    <h2 class="lg:col-span-8 font-serif text-espresso leading-[0.95] tracking-tightest" style="font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight:300;">
+      Notes,<br>
+      <span class="italic text-mousse">au fil des saisons.</span>
+    </h2>
+    <p class="lg:col-span-4 text-espresso/85">Articles courts, sans calendrier éditorial. Ce qu'on apprend, ce qu'on désapprend.</p>
+  </div>
+
+  <!-- Chips catégories -->
+  <div class="flex flex-wrap gap-2 mb-10">
+    <span class="text-[11px] tracking-[.25em] uppercase text-mute mr-2">Catégories</span>
+    <button class="px-3 h-8 rounded-full bg-espresso text-ivoire text-[11px] tracking-widest uppercase">Tout</button>
+    <button class="px-3 h-8 rounded-full border border-espresso/30 text-[11px] tracking-widest uppercase hover:border-espresso">Postures</button>
+    <button class="px-3 h-8 rounded-full border border-espresso/30 text-[11px] tracking-widest uppercase hover:border-espresso">Souffle</button>
+    <button class="px-3 h-8 rounded-full border border-espresso/30 text-[11px] tracking-widest uppercase hover:border-espresso">Saisons</button>
+    <button class="px-3 h-8 rounded-full border border-espresso/30 text-[11px] tracking-widest uppercase hover:border-espresso">Méditation</button>
+  </div>
+
+  <!-- Liste mixte titres/vignettes -->
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
+
+    <!-- Article principal -->
+    <article class="reveal lg:col-span-7 group cursor-pointer">
+      <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-5">
+        <img loading="lazy" alt="Lumière du matin sur un tapis de yoga"
+             src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=1200&auto=format&fit=crop"
+             class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-[1200ms]"/>
+      </div>
+      <p class="text-[11px] tracking-[.3em] uppercase text-terracotta mb-3">Saisons · 7 min de lecture</p>
+      <h3 class="font-serif text-3xl lg:text-5xl leading-[1] mb-4" style="font-weight:300;">L'automne au studio : <em class="italic text-mousse">ralentir avant l'hiver</em>.</h3>
+      <p class="text-espresso/80 max-w-[55ch]">Comment on adapte la pratique à la baisse de la lumière, à l'envie de chaleur, à ce besoin de revenir à l'intérieur. Quelques postures, un peu de pranayama, beaucoup de couvertures.</p>
+    </article>
+
+    <!-- Liste articles secondaires -->
+    <ul class="lg:col-span-5 lg:border-l lg:border-espresso/15 lg:pl-10 divide-y divide-espresso/15">
+
+      <li class="reveal py-6 group cursor-pointer first:pt-0">
+        <div class="grid grid-cols-[1fr_88px] gap-5">
+          <div>
+            <p class="text-[10px] tracking-[.3em] uppercase text-mute mb-2">Souffle · 4 min</p>
+            <h4 class="font-serif text-xl leading-tight mb-2" style="font-weight:350;">Trois respirations qui changent une journée</h4>
+            <p class="text-sm text-espresso/70 line-clamp-2">Ujjayi, Nadi Shodhana, Bhramari : trois techniques simples à essayer au bureau ou avant de dormir.</p>
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden">
+            <img loading="lazy" alt="Mains en méditation"
+                 src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=200&auto=format&fit=crop"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          </div>
+        </div>
+      </li>
+
+      <li class="reveal py-6 group cursor-pointer">
+        <div class="grid grid-cols-[1fr_88px] gap-5">
+          <div>
+            <p class="text-[10px] tracking-[.3em] uppercase text-mute mb-2">Postures · 6 min</p>
+            <h4 class="font-serif text-xl leading-tight mb-2" style="font-weight:350;">Le chien tête en bas, vraiment ?</h4>
+            <p class="text-sm text-espresso/70 line-clamp-2">Une posture mille fois enseignée, mille fois mal exécutée. Et pourquoi ce n'est pas grave.</p>
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden">
+            <img loading="lazy" alt="Détail posture"
+                 src="https://images.unsplash.com/photo-1593810450967-f9c42742e326?w=200&auto=format&fit=crop"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          </div>
+        </div>
+      </li>
+
+      <li class="reveal py-6 group cursor-pointer">
+        <div class="grid grid-cols-[1fr_88px] gap-5">
+          <div>
+            <p class="text-[10px] tracking-[.3em] uppercase text-mute mb-2">Méditation · 5 min</p>
+            <h4 class="font-serif text-xl leading-tight mb-2" style="font-weight:350;">S'asseoir 10 minutes — sans application</h4>
+            <p class="text-sm text-espresso/70 line-clamp-2">Pourquoi on conseille rarement les apps de méditation, et ce qu'on conseille à la place.</p>
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden">
+            <img loading="lazy" alt="Coussin de méditation"
+                 src="https://images.unsplash.com/photo-1604881991720-f91add269bed?w=200&auto=format&fit=crop"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          </div>
+        </div>
+      </li>
+
+      <li class="reveal py-6 group cursor-pointer">
+        <div class="grid grid-cols-[1fr_88px] gap-5">
+          <div>
+            <p class="text-[10px] tracking-[.3em] uppercase text-mute mb-2">Saisons · 3 min</p>
+            <h4 class="font-serif text-xl leading-tight mb-2" style="font-weight:350;">Pourquoi on infuse de la sauge en novembre</h4>
+            <p class="text-sm text-espresso/70 line-clamp-2">La tisanerie change avec les saisons — voici ce qu'on prépare en ce moment.</p>
+          </div>
+          <div class="aspect-square rounded-lg overflow-hidden">
+            <img loading="lazy" alt="Tisane et plantes"
+                 src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&auto=format&fit=crop"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <a href="#" class="mt-12 inline-flex items-center gap-2 text-[12px] tracking-widest uppercase editorial-link">Tous les articles →</a>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   08 — CONTACT                                                       -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<section id="contact" data-screen-label="08 Contact" class="relative bg-creme/40 border-y border-espresso/10">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 py-24">
+
+    <div class="flex items-center gap-3 mb-10">
+      <span class="section-num">08 — Contact</span>
+      <span class="h-px w-16 bg-espresso/30"></span>
+    </div>
+
+    <h2 class="font-serif text-espresso leading-[0.95] tracking-tightest mb-14" style="font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight:300;">
+      Écrivez-nous,<br><span class="italic text-mousse">on répond vite.</span>
+    </h2>
+
+    <div class="grid lg:grid-cols-12 gap-10">
+
+      <!-- Formulaire minimaliste -->
+      <form class="lg:col-span-7 space-y-6" onsubmit="event.preventDefault(); alert('Message envoyé (démo).');">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <label class="block">
+            <span class="text-[11px] tracking-[.25em] uppercase text-mute">Prénom</span>
+            <input required type="text" class="mt-1 w-full bg-transparent border-b border-espresso/30 py-2 focus:border-espresso outline-none" />
+          </label>
+          <label class="block">
+            <span class="text-[11px] tracking-[.25em] uppercase text-mute">Email</span>
+            <input required type="email" class="mt-1 w-full bg-transparent border-b border-espresso/30 py-2 focus:border-espresso outline-none" />
+          </label>
+        </div>
+        <label class="block">
+          <span class="text-[11px] tracking-[.25em] uppercase text-mute">Sujet</span>
+          <select class="mt-1 w-full bg-transparent border-b border-espresso/30 py-2 focus:border-espresso outline-none">
+            <option>Question générale</option>
+            <option>Cours d'essai</option>
+            <option>Tarif solidaire</option>
+            <option>Privatisation / atelier</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-[11px] tracking-[.25em] uppercase text-mute">Message</span>
+          <textarea rows="5" class="mt-1 w-full bg-transparent border-b border-espresso/30 py-2 focus:border-espresso outline-none resize-none"></textarea>
+        </label>
+        <label class="flex items-start gap-3 text-sm">
+          <input type="checkbox" required class="mt-1 accent-espresso" />
+          <span class="text-espresso/75">J'accepte que ces informations soient utilisées pour me recontacter (RGPD).</span>
+        </label>
+        <button type="submit" class="inline-flex items-center gap-3 h-12 px-6 rounded-full bg-espresso text-ivoire text-[12px] tracking-widest uppercase hover:bg-terracotta">
+          Envoyer le message
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+      </form>
+
+      <!-- Coordonnées + carte placeholder -->
+      <aside class="lg:col-span-5 space-y-8">
+        <div>
+          <p class="section-num mb-3">Adresse</p>
+          <p class="font-serif text-2xl leading-tight" style="font-weight:350;">12 rue des Capucins<br>69001 Lyon · Pentes de la Croix-Rousse</p>
+          <p class="mt-2 text-sm text-mute">Métro Hôtel de Ville · 5 min à pied</p>
+        </div>
+
+        <div>
+          <p class="section-num mb-3">Horaires d'accueil</p>
+          <ul class="font-serif text-lg space-y-1 [&>li]:flex [&>li]:justify-between [&>li]:gap-6">
+            <li><span>Lundi — Vendredi</span><span class="italic text-mousse">07h — 21h</span></li>
+            <li><span>Samedi</span><span class="italic text-mousse">09h — 13h</span></li>
+            <li><span>Dimanche</span><span class="italic text-mute">fermé</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="section-num mb-3">Joindre directement</p>
+          <p class="text-base"><a href="mailto:bonjour@florescence-yoga.fr" class="editorial-link">bonjour@florescence-yoga.fr</a></p>
+          <p class="text-base"><a href="tel:+33478000000" class="editorial-link">04 78 00 00 00</a></p>
+          <div class="flex gap-4 mt-4 text-[12px] tracking-widest uppercase">
+            <a href="#" class="editorial-link">Instagram</a>
+            <a href="#" class="editorial-link">Pinterest</a>
+            <a href="#" class="editorial-link">Spotify</a>
+          </div>
+        </div>
+
+        <!-- Carte placeholder -->
+        <div class="relative aspect-[5/3] rounded-2xl overflow-hidden border border-espresso/15 bg-creme">
+          <svg viewBox="0 0 500 300" class="absolute inset-0 w-full h-full" aria-label="Carte du quartier (placeholder)">
+            <rect width="500" height="300" fill="#EDE5D6"/>
+            <g stroke="#2B231C" stroke-opacity=".15" stroke-width="1" fill="none">
+              <path d="M0 80 Q 120 60 250 90 T 500 70"/>
+              <path d="M0 160 Q 150 140 280 170 T 500 150"/>
+              <path d="M0 230 Q 130 210 260 240 T 500 220"/>
+              <path d="M120 0 V300"/><path d="M260 0 V300"/><path d="M380 0 V300"/>
+            </g>
+            <g fill="#5C6B4A" opacity=".3">
+              <circle cx="80"  cy="120" r="22"/><circle cx="200" cy="200" r="30"/>
+              <circle cx="400" cy="100" r="26"/><circle cx="430" cy="240" r="18"/>
+            </g>
+            <g transform="translate(245,135)">
+              <circle r="10" fill="#C66B4F"/>
+              <circle r="22" fill="#C66B4F" opacity=".25"/>
+              <circle r="36" fill="#C66B4F" opacity=".12"/>
+            </g>
+            <text x="250" y="190" text-anchor="middle" class="font-serif" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#2B231C">florescence · 12 rue des Capucins</text>
+          </svg>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   FOOTER                                                             -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<footer class="relative bg-espresso text-ivoire">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 pt-20 pb-8">
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
+
+      <div>
+        <p class="text-[11px] tracking-[.3em] uppercase text-creme/60 mb-4">Naviguer</p>
+        <ul class="space-y-2 text-sm">
+          <li><a class="editorial-link" href="#accueil">Accueil</a></li>
+          <li><a class="editorial-link" href="#studio">Le studio</a></li>
+          <li><a class="editorial-link" href="#cours">Cours</a></li>
+          <li><a class="editorial-link" href="#planning">Planning</a></li>
+          <li><a class="editorial-link" href="#tarifs">Tarifs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[11px] tracking-[.3em] uppercase text-creme/60 mb-4">Aller plus loin</p>
+        <ul class="space-y-2 text-sm">
+          <li><a class="editorial-link" href="#enseignante">L'enseignante</a></li>
+          <li><a class="editorial-link" href="#journal">Journal</a></li>
+          <li><a class="editorial-link" href="#contact">Contact</a></li>
+          <li><a class="editorial-link" href="#">Retraites</a></li>
+          <li><a class="editorial-link" href="#">Cartes cadeau</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[11px] tracking-[.3em] uppercase text-creme/60 mb-4">Studio</p>
+        <ul class="space-y-2 text-sm text-creme/85">
+          <li>12 rue des Capucins</li>
+          <li>69001 Lyon · France</li>
+          <li>04 78 00 00 00</li>
+          <li>bonjour@florescence-yoga.fr</li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <p class="text-[11px] tracking-[.3em] uppercase text-creme/60 mb-4">Lettre saisonnière</p>
+        <p class="text-sm text-creme/80 mb-3">Quatre fois par an, à chaque solstice / équinoxe. Aucune publicité.</p>
+        <form class="flex gap-2 border-b border-creme/30 pb-1" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Inscription enregistrée (démo).');">
+          <input type="email" required placeholder="votre email" class="flex-1 bg-transparent py-2 placeholder-creme/50 outline-none text-sm" />
+          <button class="text-[11px] tracking-[.25em] uppercase text-terracotta">S'inscrire →</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mot géant signature -->
+    <div class="border-t border-creme/15 pt-10 -mb-6">
+      <p class="signature text-creme/95 select-none" aria-hidden="true">florescence<span class="text-terracotta not-italic">.</span></p>
+    </div>
+
+    <div class="mt-6 flex flex-col md:flex-row md:justify-between gap-4 text-[11px] tracking-widest uppercase text-creme/60 border-t border-creme/10 pt-6">
+      <p>© 2026 Florescence Yoga · SIRET 000 000 000 00000</p>
+      <div class="flex gap-5">
+        <a href="#" class="editorial-link">Mentions légales</a>
+        <a href="#" class="editorial-link">RGPD</a>
+        <a href="#" class="editorial-link">CGV</a>
+        <a href="#" class="editorial-link">Conçu avec attention</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   MODALE DE RÉSERVATION                                              -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<div id="modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4" aria-hidden="true">
+  <div class="absolute inset-0 bg-espresso/60 backdrop-blur-sm" data-close-modal></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="relative w-full max-w-xl bg-ivoire rounded-2xl p-7 lg:p-9 shadow-2xl border border-espresso/15">
+
+    <button data-close-modal aria-label="Fermer" class="absolute top-4 right-4 w-9 h-9 grid place-items-center rounded-full hover:bg-espresso hover:text-ivoire">
+      <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.3"/></svg>
+    </button>
+
+    <p class="section-num">Réservation</p>
+    <h3 id="modal-title" class="font-serif text-3xl lg:text-4xl mt-1 leading-tight" style="font-weight:300;">Un moment pour vous, <span class="italic text-mousse">enregistré.</span></h3>
+    <p id="modal-context" class="mt-2 text-sm text-mute">— —</p>
+
+    <form class="mt-6 space-y-5" onsubmit="event.preventDefault(); document.getElementById('modal-confirm').classList.remove('hidden'); this.classList.add('hidden');">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block">
+          <span class="text-[11px] tracking-[.25em] uppercase text-mute">Prénom</span>
+          <input required type="text" class="mt-1 w-full bg-transparent border-b border-espresso/30 py-2 focus:border-espresso outline-none" />
+        </label>
+        <label class="block">
+          <span class="text-[11px] tracking-[.25em] uppercase text-mute">Téléphone</span>
+          <input type="tel" class="mt-1 w-full bg-transparent border-b border-espresso/30 py-2 focus:border-espresso outline-none" />
+        </label>
+      </div>
+      <label class="block">
+        <span class="text-[11px] tracking-[.25em] uppercase text-mute">Email</span>
+        <input required type="email" class="mt-1 w-full bg-transparent border-b border-espresso/30 py-2 focus:border-espresso outline-none" />
+      </label>
+      <label class="block">
+        <span class="text-[11px] tracking-[.25em] uppercase text-mute">Message (optionnel)</span>
+        <textarea rows="3" placeholder="Première fois ? Une question ? Une particularité à connaître ?" class="mt-1 w-full bg-transparent border-b border-espresso/30 py-2 focus:border-espresso outline-none resize-none placeholder-mute/60"></textarea>
+      </label>
+      <label class="flex items-start gap-3 text-sm">
+        <input type="checkbox" required class="mt-1 accent-espresso" />
+        <span class="text-espresso/75">J'accepte que ces informations soient utilisées pour traiter ma réservation (RGPD).</span>
+      </label>
+      <button type="submit" class="w-full h-12 rounded-full bg-espresso text-ivoire text-[12px] tracking-widest uppercase hover:bg-terracotta">
+        Confirmer la réservation
+      </button>
+    </form>
+
+    <div id="modal-confirm" class="hidden mt-6 text-center py-6">
+      <div class="inline-block w-14 h-14 rounded-full bg-mousse/15 grid place-items-center mb-4">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11l5 5 9-11" stroke="#5C6B4A" stroke-width="2"/></svg>
+      </div>
+      <p class="font-serif text-2xl">Réservation enregistrée.</p>
+      <p class="text-sm text-mute mt-2">Vous recevrez un email de confirmation dans quelques minutes.</p>
+      <button data-close-modal class="mt-5 inline-flex items-center gap-2 text-[12px] tracking-widest uppercase editorial-link">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!--   SCRIPTS                                                            -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<script>
+/* ═══ Curseur custom (desktop only) ═══ */
+(() => {
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  if (!dot || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  let mx = window.innerWidth/2, my = window.innerHeight/2;
+  let rx = mx, ry = my;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function tick() {
+    rx += (mx - rx) * 0.2;
+    ry += (my - ry) * 0.2;
+    dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  document.querySelectorAll('a, button, input, textarea, select, [role="button"], .cursor-target').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+})();
+
+/* ═══ Scroll progress bar ═══ */
+(() => {
+  const bar = document.getElementById('scroll-progress');
+  function update() {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  }
+  document.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* ═══ Reveal au scroll (Intersection Observer) ═══ */
+(() => {
+  const targets = document.querySelectorAll('.reveal, .line-reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(t => io.observe(t));
+})();
+
+/* ═══ Compteur live (prochain cours) ═══ */
+(() => {
+  const el = document.getElementById('live-countdown');
+  if (!el) return;
+  // On simule un cours dans 2h14 puis on décompte
+  let totalSec = 2*3600 + 14*60;
+  function fmt() {
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    el.innerHTML = `${h}<span class="italic text-mousse">h</span>${String(m).padStart(2,'0')}`;
+  }
+  fmt();
+  setInterval(() => { totalSec = Math.max(0, totalSec - 60); fmt(); }, 60000);
+})();
+
+/* ═══ Filtres cours (énergie) ═══ */
+(() => {
+  const chips = document.querySelectorAll('.filter-chip');
+  const cards = document.querySelectorAll('#cours-grid > [data-energie]');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => {
+        c.classList.remove('is-active','bg-espresso','text-ivoire');
+        c.classList.add('border-espresso/30');
+      });
+      chip.classList.add('is-active','bg-espresso','text-ivoire');
+      chip.classList.remove('border-espresso/30');
+
+      const f = chip.dataset.filter;
+      cards.forEach(card => {
+        const match = (f === 'all' || card.dataset.energie === f);
+        card.style.transition = 'opacity .5s ease-out, transform .5s ease-out';
+        card.style.opacity = match ? '1' : '.18';
+        card.style.transform = match ? 'scale(1)' : 'scale(.98)';
+        card.style.pointerEvents = match ? '' : 'none';
+      });
+    });
+  });
+})();
+
+/* ═══ Calendrier interactif ═══ */
+(() => {
+  const head = document.querySelector('#calendar > div:first-child');
+  const body = document.getElementById('calendar-body');
+  const label = document.getElementById('week-label');
+  if (!body) return;
+
+  const days = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+
+  // Données semaine type — un cours peut avoir plusieurs créneaux
+  const baseSchedule = [
+    // Lundi
+    [{h:'09:00', name:'Hatha',     e:'doux',      teacher:'Léa',    essai:1}],
+    // Mardi
+    [{h:'12:30', name:'Vinyasa',   e:'tonique',   teacher:'Léa',    essai:0},
+     {h:'18:30', name:'Vinyasa',   e:'tonique',   teacher:'Léa',    essai:1}],
+    // Mercredi
+    [{h:'09:00', name:'Prénatal',  e:'doux',      teacher:'Camille',essai:1},
+     {h:'19:30', name:'Yin',       e:'meditatif', teacher:'Léa',    essai:1}],
+    // Jeudi
+    [{h:'07:30', name:'Méditation',e:'meditatif', teacher:'Léa',    essai:0},
+     {h:'18:30', name:'Hatha',     e:'doux',      teacher:'Camille',essai:1}],
+    // Vendredi
+    [{h:'12:30', name:'Vinyasa',   e:'tonique',   teacher:'Léa',    essai:0},
+     {h:'19:00', name:'Restoratif',e:'doux',      teacher:'Léa',    essai:1}],
+    // Samedi
+    [{h:'10:00', name:'Hatha',     e:'doux',      teacher:'Léa',    essai:1},
+     {h:'11:30', name:'Yin',       e:'meditatif', teacher:'Camille',essai:0}],
+    // Dimanche
+    [],
+  ];
+
+  // En-tête desktop
+  if (head) {
+    head.innerHTML = days.map((d,i) => {
+      const date = new Date();
+      const monday = new Date(date.setDate(date.getDate() - ((date.getDay()+6)%7)));
+      const di = new Date(monday); di.setDate(monday.getDate() + i);
+      const num = di.getDate();
+      return `<div class="px-3 py-3 text-center">
+        <p class="text-[10px] tracking-[.3em] uppercase text-mute">${d.slice(0,3)}</p>
+        <p class="font-serif text-xl mt-1" style="font-weight:300;">${num}</p>
+      </div>`;
+    }).join('');
+  }
+
+  // Étiquette semaine
+  if (label) {
+    const today = new Date();
+    const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay()+6)%7));
+    const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+    const fmt = d => d.toLocaleDateString('fr-FR', { day:'numeric', month:'long' });
+    label.textContent = `${fmt(monday)} — ${fmt(sunday)}`;
+  }
+
+  let activeFilter = 'all';
+
+  function render() {
+    body.innerHTML = baseSchedule.map((daySlots, i) => {
+      const dayName = days[i];
+      const slots = daySlots.filter(s => activeFilter === 'all' || s.e === activeFilter);
+
+      // Mobile : on insère un titre de jour ; desktop : pas (l'en-tête s'en charge)
+      const slotsHtml = slots.length
+        ? slots.map(s => `
+            <button class="slot" data-energie="${s.e}" data-essai="${s.essai}"
+                    data-open-modal data-cours="${s.name}" data-creneau="${dayName} ${s.h}">
+              <span class="text-[10px] tracking-[.2em] uppercase text-mute">${s.h}</span>
+              <span class="block font-serif text-base leading-tight" style="font-weight:350;">${s.name}</span>
+              <span class="block text-[11px] text-espresso/70">avec ${s.teacher}</span>
+            </button>
+          `).join('')
+        : `<p class="text-xs text-mute italic px-1 py-2">— repos —</p>`;
+
+      return `
+        <div class="bg-ivoire p-3 md:p-4 min-h-[140px] flex flex-col gap-2">
+          <p class="md:hidden text-[11px] tracking-[.25em] uppercase text-mute mb-1">${dayName}</p>
+          ${slotsHtml}
+        </div>`;
+    }).join('');
+  }
+
+  render();
+
+  document.querySelectorAll('.cal-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.cal-chip').forEach(c => {
+        c.classList.remove('is-active','bg-espresso','text-ivoire','border-espresso');
+        c.classList.add('border-espresso/30');
+      });
+      chip.classList.add('is-active','bg-espresso','text-ivoire','border-espresso');
+      chip.classList.remove('border-espresso/30');
+      activeFilter = chip.dataset.calFilter;
+      render();
+    });
+  });
+
+  // Navigation semaines (visuel uniquement — les données restent les mêmes en démo)
+  let weekOffset = 0;
+  function shiftLabel(delta) {
+    weekOffset += delta;
+    const today = new Date();
+    const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay()+6)%7) + weekOffset*7);
+    const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+    const fmt = d => d.toLocaleDateString('fr-FR', { day:'numeric', month:'long' });
+    if (label) label.textContent = `${fmt(monday)} — ${fmt(sunday)}`;
+    if (head) {
+      [...head.children].forEach((cell, i) => {
+        const di = new Date(monday); di.setDate(monday.getDate() + i);
+        cell.querySelector('p:last-child').textContent = di.getDate();
+      });
+    }
+  }
+  document.getElementById('prev-week')?.addEventListener('click', () => shiftLabel(-1));
+  document.getElementById('next-week')?.addEventListener('click', () => shiftLabel(+1));
+})();
+
+/* ═══ Modale réservation ═══ */
+(() => {
+  const modal = document.getElementById('modal');
+  const ctx = document.getElementById('modal-context');
+  const confirm = document.getElementById('modal-confirm');
+  const form = modal.querySelector('form');
+  let lastFocus = null;
+
+  function open(cours, creneau) {
+    lastFocus = document.activeElement;
+    ctx.textContent = `${cours} · ${creneau}`;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    modal.setAttribute('aria-hidden','false');
+    form.classList.remove('hidden');
+    confirm.classList.add('hidden');
+    setTimeout(() => modal.querySelector('input')?.focus(), 100);
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    lastFocus?.focus();
+  }
+
+  // Délégation pour les triggers (statiques + injectés par le calendrier)
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-modal]');
+    if (trigger) {
+      e.preventDefault();
+      open(trigger.dataset.cours || 'Cours', trigger.dataset.creneau || '');
+      return;
+    }
+    if (e.target.closest('[data-close-modal]')) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+  });
+})();
+</script>
+
+</body>
+</html>
